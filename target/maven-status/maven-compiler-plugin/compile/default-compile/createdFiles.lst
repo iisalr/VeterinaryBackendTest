@@ -1,0 +1,9 @@
+model\OrderTO.class
+model\ShoppingCartTO.class
+model\AppointmentTO.class
+model\MedicalInformationTO.class
+model\UserTO.class
+model\MasterTO.class
+model\DetailTO.class
+model\ProductTO.class
+model\PetTO.class
