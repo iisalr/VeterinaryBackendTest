@@ -8,9 +8,9 @@ import java.io.Serializable;
  * @author Sebastian Velazquez Guillen
  */
 public class ShoppingCartTO implements Serializable{
-    int idShoppingCart;
-    UserTO userShoppingCart;
-    String productsShoppingCart;
+    private int idShoppingCart;
+    private UserTO userShoppingCart;
+    private String productsShoppingCart;
 
     public ShoppingCartTO() {
     }

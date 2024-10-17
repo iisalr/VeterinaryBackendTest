@@ -9,9 +9,9 @@ import java.io.Serializable;
  */
 public class MasterTO implements Serializable{
     
-    int idMaster;
-    String codeMaster;
-    String descriptionMaster;
+    private int idMaster;
+    private String codeMaster;
+    private String descriptionMaster;
 
     public MasterTO() {
     }

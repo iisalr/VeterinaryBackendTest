@@ -9,10 +9,10 @@ import java.io.Serializable;
  */
 public class DetailTO implements Serializable{
     
-    int idDetail;
-    String codeDetail;
-    String descriptionDetail;
-    MasterTO masterDetail;
+    private int idDetail;
+    private String codeDetail;
+    private String descriptionDetail;
+    private MasterTO masterDetail;
 
     public DetailTO() {
     }

@@ -9,13 +9,13 @@ import java.sql.Date;
  * @author Sebastian Velazquez Guillen
  */
 public class PetTO implements Serializable{
-    int idPet;
-    String namePet;
-    String speciesPet;
-    Date birthdatePet;
-    String imagePet;
-    UserTO userPet;
-    DetailTO statusPet;
+    private int idPet;
+    private String namePet;
+    private String speciesPet;
+    private Date birthdatePet;
+    private String imagePet;
+    private UserTO userPet;
+    private DetailTO statusPet;
 
     public PetTO() {
     }

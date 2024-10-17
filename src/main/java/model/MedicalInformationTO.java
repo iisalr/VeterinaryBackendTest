@@ -9,12 +9,12 @@ import java.sql.Date;
  * @author Sebastian Velazquez Guillen
  */
 public class MedicalInformationTO implements Serializable{
-    int idMedicalInfo;
-    PetTO petMedicalInfo;
-    Date lastVisitMedicalInfo;
-    String vaccineMedicalInfo;
-    String historyMedicalInfo;
-    String descriptionMedicalInfo;
+    private int idMedicalInfo;
+    private PetTO petMedicalInfo;
+    private Date lastVisitMedicalInfo;
+    private String vaccineMedicalInfo;
+    private String historyMedicalInfo;
+    private String descriptionMedicalInfo;
 
     public MedicalInformationTO() {
     }

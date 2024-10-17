@@ -8,10 +8,10 @@ import java.io.Serializable;
  * @author Sebastian Velazquez Guillen
  */
 public class OrderTO implements Serializable{
-    int idOrder;
-    UserTO userOrder;
-    String productsOrder;
-    DetailTO statusOrder;
+    private int idOrder;
+    private UserTO userOrder;
+    private String productsOrder;
+    private DetailTO statusOrder;
 
     public OrderTO() {
     }
