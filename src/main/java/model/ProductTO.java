@@ -8,15 +8,15 @@ import java.io.Serializable;
  * @author Sebastian Velazquez Guillen
  */
 public class ProductTO implements Serializable{
-    int idProduct;
-    String nameProduct;
-    String descriptionProduct;
-    double priceProduct;
-    int stockProduct;
-    String brandProduct;
-    DetailTO typeProduct;
-    String imageProduct;
-    DetailTO statusProduct;
+    private int idProduct;
+    private String nameProduct;
+    private String descriptionProduct;
+    private double priceProduct;
+    private int stockProduct;
+    private String brandProduct;
+    private DetailTO typeProduct;
+    private String imageProduct;
+    private DetailTO statusProduct;
 
     public ProductTO() {
     }

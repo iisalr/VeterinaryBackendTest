@@ -9,11 +9,11 @@ import java.sql.Date;
  * @author Sebastian Velazquez Guillen
  */
 public class AppointmentTO implements Serializable{
-    int idAppointment;
-    UserTO userAppointment;
-    PetTO petAppointment;
-    Date dateAppointment;
-    DetailTO statusAppointment;
+    private int idAppointment;
+    private UserTO userAppointment;
+    private PetTO petAppointment;
+    private Date dateAppointment;
+    private DetailTO statusAppointment;
 
     public AppointmentTO() {
     }
