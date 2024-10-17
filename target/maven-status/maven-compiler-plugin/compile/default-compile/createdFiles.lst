@@ -1,5 +1,6 @@
 model\OrderTO.class
 model\MedicalInformationTO.class
+controller\MasterController.class
 model\MasterTO.class
 service\ShoppingCartService.class
 model\DetailTO.class
