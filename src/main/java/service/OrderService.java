@@ -1,10 +1,13 @@
 
 package service;
 
+import org.springframework.stereotype.Service;
+import org.springframework.jdbc.core.JdbcTemplate;
 /**
  *
  * @author Sebastián Velázquez Guillén
  */
-public class OrderService extends Service{
+@Service
+public class OrderService{
     
 }

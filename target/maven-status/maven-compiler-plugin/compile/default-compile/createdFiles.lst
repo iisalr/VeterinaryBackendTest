@@ -4,13 +4,13 @@ model\DetailTO.class
 service\UserService.class
 service\MedicalInformationService.class
 controller\DetailController.class
-service\Service.class
 controller\ShoppingCartController.class
 service\DetailService.class
 service\AppointmentService.class
 service\OrderService.class
 service\ProductService.class
 controller\OrderController.class
+Application.class
 controller\AppointmentController.class
 model\OrderTO.class
 model\MedicalInformationTO.class
