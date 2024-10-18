@@ -22,7 +22,7 @@ public class MasterController {
         this.masterService = masterService;
     }
     
-    @GetMapping
+    @GetMapping("/allMasters")
     public List<MasterTO> getAllAppointments() {
         return masterService.getAllMasters();
     }
