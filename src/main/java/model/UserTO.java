@@ -13,8 +13,7 @@ public class UserTO implements Serializable{
     String emailUser;
     String idDocumentUser;
     String phoneUser;
-    DetailTO typeUserM;
-    String addressUser;
+    DetailTO typeUser;
     String imageUser;
     String passwordUser;
     DetailTO statusUser;
@@ -22,14 +21,13 @@ public class UserTO implements Serializable{
     public UserTO() {
     }
 
-    public UserTO(int idUser, String nameUser, String emailUser, String idDocumentUser, String phoneUser, DetailTO typeUserM, String addressUser, String imageUser, String passwordUser, DetailTO statusUser) {
+    public UserTO(int idUser, String nameUser, String emailUser, String idDocumentUser, String phoneUser, DetailTO typeUserM, String imageUser, String passwordUser, DetailTO statusUser) {
         this.idUser = idUser;
         this.nameUser = nameUser;
         this.emailUser = emailUser;
         this.idDocumentUser = idDocumentUser;
         this.phoneUser = phoneUser;
-        this.typeUserM = typeUserM;
-        this.addressUser = addressUser;
+        this.typeUser = typeUserM;
         this.imageUser = imageUser;
         this.passwordUser = passwordUser;
         this.statusUser = statusUser;
@@ -75,20 +73,12 @@ public class UserTO implements Serializable{
         this.phoneUser = phoneUser;
     }
 
-    public DetailTO getTypeUserM() {
-        return typeUserM;
+    public DetailTO getTypeUser() {
+        return typeUser;
     }
 
-    public void setTypeUserM(DetailTO typeUserM) {
-        this.typeUserM = typeUserM;
-    }
-
-    public String getAddressUser() {
-        return addressUser;
-    }
-
-    public void setAddressUser(String addressUser) {
-        this.addressUser = addressUser;
+    public void setTypeUser(DetailTO typeUser) {
+        this.typeUser = typeUser;
     }
 
     public String getImageUser() {
