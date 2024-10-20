@@ -13,6 +13,8 @@ D:\Proyectos\VeterinaryBackendTest\src\main\java\model\MedicalInformationTO.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\model\AuthResponse.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\Application.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\controller\ProductController.java
+D:\Proyectos\VeterinaryBackendTest\src\main\java\configuration\JwtAuthenticationFilter.java
+D:\Proyectos\VeterinaryBackendTest\src\main\java\configuration\PasswordEncoderConfig.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\controller\DetailController.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\configuration\WebConfig.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\service\DetailService.java
@@ -23,6 +25,7 @@ D:\Proyectos\VeterinaryBackendTest\src\main\java\model\UserTO.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\controller\MasterController.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\service\AppointmentService.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\controller\AppointmentController.java
+D:\Proyectos\VeterinaryBackendTest\src\main\java\service\CustomUserDetailsService.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\service\MedicalInformationService.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\controller\PetController.java
 D:\Proyectos\VeterinaryBackendTest\src\main\java\model\PetTO.java

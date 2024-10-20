@@ -24,6 +24,34 @@ public class UserService {
         this.jdbcTemplate = jdbcTemplate;
         this.passwordEncoder = passwordEncoder;
     }
+    
+    public UserTO getUserById(Integer idUserParam) {
+        DetailService detailService = new DetailService(jdbcTemplate);
+        if (idUserParam == null && idUserParam <= 0) {
+            throw new IllegalArgumentException("Los valores no pueden estar vacíos");
+        }
+        String sql = "SELECT * FROM user_table WHERE id_user = ?";
+        try {
+            UserTO user = jdbcTemplate.queryForObject(sql, new Object[]{idUserParam}, (rs, rowNum) -> new UserTO(
+                    rs.getInt("id_user"),
+                    rs.getString("name_user"),
+                    rs.getString("email_user"),
+                    rs.getString("id_document_user"),
+                    rs.getString("phone_user"),
+                    detailService.getDetailByCode(rs.getString("type_user")),
+                    rs.getString("image_user"),
+                    rs.getString("password_user"),
+                    detailService.getDetailByCode(rs.getString("status_user"))
+            ));
+            return user;
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return null;
+        } catch (Exception e) {
+            System.err.println("Ocurrió un error inesperado: " + e.getMessage());
+            return null;
+        }
+    }
 
     public List<UserTO> getAllUsers() {
         DetailService detailService = new DetailService(jdbcTemplate);
@@ -63,8 +91,6 @@ public class UserService {
                     rs.getString("password_user"),
                     detailService.getDetailByCode(rs.getString("status_user"))
             ));
-            System.out.println("Contraseña ingresada: " + passwordParam);
-            System.out.println("Contraseña almacenada: " + user.getPasswordUser());
             if (user != null && passwordEncoder.matches(passwordParam, user.getPasswordUser())) {
                 return user;
             } else {

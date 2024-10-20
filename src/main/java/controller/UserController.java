@@ -41,7 +41,7 @@ public class UserController {
     public ResponseEntity<?> getVerifiedUser(@RequestParam String userPram, @RequestParam String passwordParam) {
         UserTO user = userService.getVerifiedUser(userPram, passwordParam);
         if (user != null) {
-            String token = jwtUtil.generateToken(user.getIdDocumentUser());
+            String token = jwtUtil.generateToken(user.getIdUser());
             AuthResponse response = new AuthResponse(token, user);
             return ResponseEntity.ok(response);
         } else {
