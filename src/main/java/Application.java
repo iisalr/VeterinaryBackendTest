@@ -3,7 +3,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 
-@SpringBootApplication(scanBasePackages = {"controller", "model", "service"})
+@SpringBootApplication(scanBasePackages = {"controller", "model", "service", "configuration"})
 public class Application extends SpringBootServletInitializer {
     
     @Override

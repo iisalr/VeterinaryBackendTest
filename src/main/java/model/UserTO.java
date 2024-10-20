@@ -33,6 +33,26 @@ public class UserTO implements Serializable{
         this.statusUser = statusUser;
     }
 
+    public UserTO(int idUser, String nameUser, String emailUser, String idDocumentUser, String phoneUser, DetailTO typeUser, String imageUser, DetailTO statusUser) {
+        this.idUser = idUser;
+        this.nameUser = nameUser;
+        this.emailUser = emailUser;
+        this.idDocumentUser = idDocumentUser;
+        this.phoneUser = phoneUser;
+        this.typeUser = typeUser;
+        this.imageUser = imageUser;
+        this.statusUser = statusUser;
+    }
+
+    public UserTO(String nameUser, String emailUser, String idDocumentUser, String phoneUser, String imageUser, String passwordUser) {
+        this.nameUser = nameUser;
+        this.emailUser = emailUser;
+        this.idDocumentUser = idDocumentUser;
+        this.phoneUser = phoneUser;
+        this.imageUser = imageUser;
+        this.passwordUser = passwordUser;
+    }
+
     public int getIdUser() {
         return idUser;
     }

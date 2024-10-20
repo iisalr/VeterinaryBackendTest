@@ -2,9 +2,12 @@ package service;
 
 import java.util.List;
 import model.UserTO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.dao.DataAccessException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -14,9 +17,12 @@ import org.springframework.dao.DataAccessException;
 public class UserService {
 
     private final JdbcTemplate jdbcTemplate;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(JdbcTemplate jdbcTemplate) {
+    @Autowired
+    public UserService(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
         this.jdbcTemplate = jdbcTemplate;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<UserTO> getAllUsers() {
@@ -31,13 +37,142 @@ public class UserService {
                     rs.getString("phone_user"),
                     detailService.getDetailByCode(rs.getString("type_user")),
                     rs.getString("image_user"),
-                    rs.getString("password_user"),
                     detailService.getDetailByCode(rs.getString("status_user"))
             ));
         } catch (DataAccessException e) {
             System.err.println("Error al acceder a la base de datos: " + e.getMessage());
             return List.of();
         }
+    }
+
+    public UserTO getVerifiedUser(String userParam, String passwordParam) {
+        DetailService detailService = new DetailService(jdbcTemplate);
+        if (!StringUtils.hasText(userParam) || !StringUtils.hasText(passwordParam)) {
+            throw new IllegalArgumentException("Los valores no pueden estar vacíos");
+        }
+        String sql = "SELECT * FROM user_table WHERE (email_user = ? OR id_document_user = ? OR phone_user = ?)";
+        try {
+            UserTO user = jdbcTemplate.queryForObject(sql, new Object[]{userParam, userParam, userParam}, (rs, rowNum) -> new UserTO(
+                    rs.getInt("id_user"),
+                    rs.getString("name_user"),
+                    rs.getString("email_user"),
+                    rs.getString("id_document_user"),
+                    rs.getString("phone_user"),
+                    detailService.getDetailByCode(rs.getString("type_user")),
+                    rs.getString("image_user"),
+                    rs.getString("password_user"),
+                    detailService.getDetailByCode(rs.getString("status_user"))
+            ));
+            System.out.println("Contraseña ingresada: " + passwordParam);
+            System.out.println("Contraseña almacenada: " + user.getPasswordUser());
+            if (user != null && passwordEncoder.matches(passwordParam, user.getPasswordUser())) {
+                return user;
+            } else {
+                return null;
+            }
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return null;
+        } catch (Exception e) {
+            System.err.println("Ocurrió un error inesperado: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public UserTO createUser(UserTO user) {
+        if (!validateCreateUserData(user)) {
+            throw new IllegalArgumentException("Datos de usuario inválidos o incompletos");
+        }
+        String encodedPassword = passwordEncoder.encode(user.getPasswordUser());
+        user.setPasswordUser(encodedPassword);
+
+        String sql = "INSERT INTO user_table (name_user, email_user, id_document_user, phone_user, "
+                + "image_user, password_user) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+        try {
+            int rowsAffected = jdbcTemplate.update(sql,
+                    user.getNameUser(),
+                    user.getEmailUser(),
+                    user.getIdDocumentUser(),
+                    user.getPhoneUser(),
+                    user.getImageUser(),
+                    user.getPasswordUser()
+            );
+            if (rowsAffected > 0) {
+                String getIdSql = "SELECT LAST_INSERT_ID()";
+                int newUserId = jdbcTemplate.queryForObject(getIdSql, Integer.class);
+                String selectSql = "SELECT * FROM user_table WHERE id_user = ?";
+                DetailService detailService = new DetailService(jdbcTemplate);
+                return jdbcTemplate.queryForObject(selectSql, new Object[]{newUserId}, (rs, rowNum) -> new UserTO(
+                        rs.getInt("id_user"),
+                        rs.getString("name_user"),
+                        rs.getString("email_user"),
+                        rs.getString("id_document_user"),
+                        rs.getString("phone_user"),
+                        detailService.getDetailByCode(rs.getString("type_user")),
+                        rs.getString("image_user"),
+                        rs.getString("password_user"),
+                        detailService.getDetailByCode(rs.getString("status_user"))
+                ));
+            }
+            return null;
+        } catch (DataAccessException e) {
+            System.err.println("Error al crear el usuario: " + e.getMessage());
+            throw new RuntimeException("Error al crear el usuario", e);
+        }
+    }
+
+    public UserTO updateUser(UserTO user) {
+        if (user == null || user.getIdUser() <= 0) {
+            throw new IllegalArgumentException("Usuario inválido o ID faltante");
+        }
+
+        String sql = "UPDATE user_table SET name_user = ?, email_user = ?, id_document_user = ?, "
+                + "phone_user = ?, type_user = ?, image_user = ?, password_user = ?, status_user = ? "
+                + "WHERE id_user = ?";
+
+        try {
+            int rowsAffected = jdbcTemplate.update(sql,
+                    user.getNameUser(),
+                    user.getEmailUser(),
+                    user.getIdDocumentUser(),
+                    user.getPhoneUser(),
+                    user.getTypeUser().getCodeDetail(),
+                    user.getImageUser(),
+                    user.getPasswordUser(),
+                    user.getStatusUser().getCodeDetail(),
+                    user.getIdUser()
+            );
+            if (rowsAffected > 0) {
+                String selectSql = "SELECT * FROM user_table WHERE id_user = ?";
+                DetailService detailService = new DetailService(jdbcTemplate);
+                return jdbcTemplate.queryForObject(selectSql, new Object[]{user.getIdUser()}, (rs, rowNum) -> new UserTO(
+                        rs.getInt("id_user"),
+                        rs.getString("name_user"),
+                        rs.getString("email_user"),
+                        rs.getString("id_document_user"),
+                        rs.getString("phone_user"),
+                        detailService.getDetailByCode(rs.getString("type_user")),
+                        rs.getString("image_user"),
+                        rs.getString("password_user"),
+                        detailService.getDetailByCode(rs.getString("status_user"))
+                ));
+            } else {
+                return null;
+            }
+        } catch (DataAccessException e) {
+            System.err.println("Error al actualizar el usuario: " + e.getMessage());
+            throw new RuntimeException("Error al actualizar el usuario", e);
+        }
+    }
+
+    private boolean validateCreateUserData(UserTO user) {
+        return user != null
+                && StringUtils.hasText(user.getNameUser())
+                && StringUtils.hasText(user.getEmailUser())
+                && StringUtils.hasText(user.getIdDocumentUser())
+                && StringUtils.hasText(user.getPhoneUser())
+                && StringUtils.hasText(user.getPasswordUser());
     }
 
 }

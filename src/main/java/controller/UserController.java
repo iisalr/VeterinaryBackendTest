@@ -1,10 +1,18 @@
 package controller;
 
+import configuration.JwtUtil;
 import java.util.List;
+import model.AuthResponse;
 import model.UserTO;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import service.UserService;
 
 /**
@@ -14,15 +22,40 @@ import service.UserService;
 @RestController
 @RequestMapping("/users")
 public class UserController {
-    
-    private final UserService userService;
 
-    public UserController(UserService userService) {
+    private final UserService userService;
+    private final JwtUtil jwtUtil;
+
+    @Autowired
+    public UserController(UserService userService, JwtUtil jwtUtil) {
         this.userService = userService;
+        this.jwtUtil = jwtUtil;
     }
 
     @GetMapping("/allUsers")
     public List<UserTO> getAllUsers() {
         return userService.getAllUsers();
+    }
+
+    @GetMapping("/verifiedUser")
+    public ResponseEntity<?> getVerifiedUser(@RequestParam String userPram, @RequestParam String passwordParam) {
+        UserTO user = userService.getVerifiedUser(userPram, passwordParam);
+        if (user != null) {
+            String token = jwtUtil.generateToken(user.getIdDocumentUser());
+            AuthResponse response = new AuthResponse(token, user);
+            return ResponseEntity.ok(response);
+        } else {
+            return ResponseEntity.status(401).body("Credenciales inválidas");
+        }
+    }
+
+    @PostMapping("/createUser")
+    public UserTO createUser(@RequestBody(required = true) UserTO user) {
+        return userService.createUser(user);
+    }
+
+    @PutMapping("/updateUser")
+    public UserTO updateUser(@RequestBody(required = true) UserTO user) {
+        return userService.updateUser(user);
     }
 }

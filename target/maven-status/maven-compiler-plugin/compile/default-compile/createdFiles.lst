@@ -1,9 +1,11 @@
+configuration\SecurityConfig.class
 service\ShoppingCartService.class
 controller\UserController.class
 model\DetailTO.class
 service\UserService.class
 service\MedicalInformationService.class
 controller\DetailController.class
+configuration\JwtUtil.class
 controller\ShoppingCartController.class
 service\DetailService.class
 service\AppointmentService.class
@@ -14,6 +16,7 @@ Application.class
 controller\AppointmentController.class
 model\OrderTO.class
 model\MedicalInformationTO.class
+model\AuthResponse.class
 controller\MasterController.class
 model\MasterTO.class
 controller\PetController.class
@@ -23,6 +26,7 @@ controller\MedicalInformationController.class
 service\MasterService.class
 model\ShoppingCartTO.class
 model\AppointmentTO.class
+configuration\WebConfig.class
 model\UserTO.class
 service\PetService.class
 model\PetTO.class
