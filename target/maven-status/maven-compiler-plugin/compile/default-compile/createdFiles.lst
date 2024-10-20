@@ -1,6 +1,7 @@
 configuration\SecurityConfig.class
 service\ShoppingCartService.class
 controller\UserController.class
+configuration\JwtAuthenticationFilter.class
 model\DetailTO.class
 service\UserService.class
 service\MedicalInformationService.class
@@ -21,8 +22,10 @@ controller\MasterController.class
 model\MasterTO.class
 controller\PetController.class
 model\ProductTO.class
+configuration\PasswordEncoderConfig.class
 controller\ProductController.class
 controller\MedicalInformationController.class
+service\CustomUserDetailsService.class
 service\MasterService.class
 model\ShoppingCartTO.class
 model\AppointmentTO.class
