@@ -11,19 +11,21 @@ import java.sql.Date;
 public class AppointmentTO implements Serializable{
     private int idAppointment;
     private UserTO userAppointment;
-    private PetTO petAppointment;
+    private DetailTO petAppointment;
     private Date dateAppointment;
     private DetailTO statusAppointment;
+    private String vaccineInformationAppointment;
 
     public AppointmentTO() {
     }
 
-    public AppointmentTO(int idAppointment, UserTO userAppointment, PetTO petAppointment, Date dateAppointment, DetailTO statusAppointment) {
+    public AppointmentTO(int idAppointment, UserTO userAppointment, DetailTO petAppointment, Date dateAppointment, DetailTO statusAppointment, String vaccineInformationAppointment) {
         this.idAppointment = idAppointment;
         this.userAppointment = userAppointment;
         this.petAppointment = petAppointment;
         this.dateAppointment = dateAppointment;
         this.statusAppointment = statusAppointment;
+        this.vaccineInformationAppointment = vaccineInformationAppointment;
     }
 
     public int getIdAppointment() {
@@ -42,11 +44,11 @@ public class AppointmentTO implements Serializable{
         this.userAppointment = userAppointment;
     }
 
-    public PetTO getPetAppointment() {
+    public DetailTO getPetAppointment() {
         return petAppointment;
     }
 
-    public void setPetAppointment(PetTO petAppointment) {
+    public void setPetAppointment(DetailTO petAppointment) {
         this.petAppointment = petAppointment;
     }
 
@@ -64,5 +66,13 @@ public class AppointmentTO implements Serializable{
 
     public void setStatusAppointment(DetailTO statusAppointment) {
         this.statusAppointment = statusAppointment;
+    }
+
+    public String getVaccineInformationAppointment() {
+        return vaccineInformationAppointment;
+    }
+
+    public void setVaccineInformationAppointment(String vaccineInformationAppointment) {
+        this.vaccineInformationAppointment = vaccineInformationAppointment;
     }
 }
