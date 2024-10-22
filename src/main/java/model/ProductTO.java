@@ -13,6 +13,8 @@ public class ProductTO implements Serializable{
     private String descriptionProduct;
     private double priceProduct;
     private int stockProduct;
+    private String stockStatusProduct;
+    private int sizeProduct;
     private String brandProduct;
     private DetailTO typeProduct;
     private String imageProduct;
@@ -21,12 +23,14 @@ public class ProductTO implements Serializable{
     public ProductTO() {
     }
 
-    public ProductTO(int idProduct, String nameProduct, String descriptionProduct, double priceProduct, int stockProduct, String brandProduct, DetailTO typeProduct, String imageProduct, DetailTO statusProduct) {
+    public ProductTO(int idProduct, String nameProduct, String descriptionProduct, double priceProduct, int stockProduct, String stockStatusProduct, int sizeProduct, String brandProduct, DetailTO typeProduct, String imageProduct, DetailTO statusProduct) {
         this.idProduct = idProduct;
         this.nameProduct = nameProduct;
         this.descriptionProduct = descriptionProduct;
         this.priceProduct = priceProduct;
         this.stockProduct = stockProduct;
+        this.stockStatusProduct = stockStatusProduct;
+        this.sizeProduct = sizeProduct;
         this.brandProduct = brandProduct;
         this.typeProduct = typeProduct;
         this.imageProduct = imageProduct;
@@ -104,6 +108,20 @@ public class ProductTO implements Serializable{
     public void setStatusProduct(DetailTO statusProduct) {
         this.statusProduct = statusProduct;
     }
-    
-    
+
+    public int getSizeProduct() {
+        return sizeProduct;
+    }
+
+    public void setSizeProduct(int sizeProduct) {
+        this.sizeProduct = sizeProduct;
+    }
+
+    public String getStockStatusProduct() {
+        return stockStatusProduct;
+    }
+
+    public void setStockStatusProduct(String stockStatusProduct) {
+        this.stockStatusProduct = stockStatusProduct;
+    }
 }
