@@ -13,17 +13,19 @@ public class AppointmentTO implements Serializable{
     private UserTO userAppointment;
     private DetailTO petAppointment;
     private Date dateAppointment;
+    private DetailTO typeAppointment;
     private DetailTO statusAppointment;
     private String vaccineInformationAppointment;
 
     public AppointmentTO() {
     }
 
-    public AppointmentTO(int idAppointment, UserTO userAppointment, DetailTO petAppointment, Date dateAppointment, DetailTO statusAppointment, String vaccineInformationAppointment) {
+    public AppointmentTO(int idAppointment, UserTO userAppointment, DetailTO petAppointment, Date dateAppointment, DetailTO typeAppointment, DetailTO statusAppointment, String vaccineInformationAppointment) {
         this.idAppointment = idAppointment;
         this.userAppointment = userAppointment;
         this.petAppointment = petAppointment;
         this.dateAppointment = dateAppointment;
+        this.typeAppointment = typeAppointment;
         this.statusAppointment = statusAppointment;
         this.vaccineInformationAppointment = vaccineInformationAppointment;
     }
@@ -74,5 +76,13 @@ public class AppointmentTO implements Serializable{
 
     public void setVaccineInformationAppointment(String vaccineInformationAppointment) {
         this.vaccineInformationAppointment = vaccineInformationAppointment;
+    }
+
+    public DetailTO getTypeAppointment() {
+        return typeAppointment;
+    }
+
+    public void setTypeAppointment(DetailTO typeAppointment) {
+        this.typeAppointment = typeAppointment;
     }
 }
