@@ -74,30 +74,30 @@ public class UserService {
         }
     }
 
-    public List<UserTO> getUsersByParam(String searchPram, String statusPram, String rolPram) {
+    public List<UserTO> getUsersBySearch(String searchParam, String statusParam, String rolParam) {
         DetailService detailService = new DetailService(jdbcTemplate);
         StringBuilder sql = new StringBuilder("SELECT * FROM user_table");
         List<Object> params = new ArrayList<>();
         boolean hasWhereClause = false;
-        if (!searchPram.equals("EMPTY")) {
-            searchPram = "%" + searchPram + "%";
+        if (!searchParam.equals("EMPTY")) {
+            searchParam = "%" + searchParam + "%";
             sql.append(" WHERE (email_user LIKE ? OR name_user LIKE ? OR id_document_user LIKE ? OR phone_user LIKE ?)");
-            params.add(searchPram);
-            params.add(searchPram);
-            params.add(searchPram);
-            params.add(searchPram);
+            params.add(searchParam);
+            params.add(searchParam);
+            params.add(searchParam);
+            params.add(searchParam);
             hasWhereClause = true;
         }
-        if (!statusPram.equals("EMPTY")) {
+        if (!statusParam.equals("EMPTY")) {
             sql.append(hasWhereClause ? " AND" : " WHERE");
             sql.append(" status_user = ?");
-            params.add(statusPram);
+            params.add(statusParam);
             hasWhereClause = true;
         }
-        if (!rolPram.equals("EMPTY")) {
+        if (!rolParam.equals("EMPTY")) {
             sql.append(hasWhereClause ? " AND" : " WHERE");
             sql.append(" type_user = ?");
-            params.add(rolPram);
+            params.add(rolParam);
         }
         try {
             return jdbcTemplate.query(sql.toString(), params.isEmpty() ? null : params.toArray(), (rs, rowNum) -> new UserTO(
@@ -148,7 +148,7 @@ public class UserService {
         }
     }
 
-    public UserTO createUser(UserTO user) {
+    public Integer createUser(UserTO user) {
         if (!validateCreateUserData(user)) {
             throw new IllegalArgumentException("Datos de usuario inválidos o incompletos");
         }
@@ -168,21 +168,7 @@ public class UserService {
                     user.getPasswordUser()
             );
             if (rowsAffected > 0) {
-                String getIdSql = "SELECT LAST_INSERT_ID()";
-                int newUserId = jdbcTemplate.queryForObject(getIdSql, Integer.class);
-                String selectSql = "SELECT * FROM user_table WHERE id_user = ?";
-                DetailService detailService = new DetailService(jdbcTemplate);
-                return jdbcTemplate.queryForObject(selectSql, new Object[]{newUserId}, (rs, rowNum) -> new UserTO(
-                        rs.getInt("id_user"),
-                        rs.getString("name_user"),
-                        rs.getString("email_user"),
-                        rs.getString("id_document_user"),
-                        rs.getString("phone_user"),
-                        detailService.getDetailByCode(rs.getString("type_user")),
-                        rs.getString("image_user"),
-                        rs.getString("password_user"),
-                        detailService.getDetailByCode(rs.getString("status_user"))
-                ));
+                return rowsAffected;
             }
             return null;
         } catch (DataAccessException e) {
@@ -195,6 +181,9 @@ public class UserService {
         if (user == null || user.getIdUser() <= 0) {
             throw new IllegalArgumentException("Usuario inválido o ID faltante");
         }
+        
+        String encodedPassword = passwordEncoder.encode(user.getPasswordUser());
+        user.setPasswordUser(encodedPassword);
 
         String sql = "UPDATE user_table SET name_user = ?, email_user = ?, id_document_user = ?, "
                 + "phone_user = ?, type_user = ?, image_user = ?, password_user = ?, status_user = ? "
@@ -214,6 +203,31 @@ public class UserService {
             );
             if (rowsAffected > 0) {
                 return this.getUserById(user.getIdUser());
+            } else {
+                return null;
+            }
+        } catch (DataAccessException e) {
+            System.err.println("Error al actualizar el usuario: " + e.getMessage());
+            throw new RuntimeException("Error al actualizar el usuario", e);
+        }
+    }
+    
+    public Integer updatePassword(Integer idParam, String passwordParam) {
+        if (idParam == null || idParam <= 0) {
+            throw new IllegalArgumentException("ID inválido o faltante");
+        }
+        if (passwordParam.isEmpty() || passwordParam.equals("")) {
+            throw new IllegalArgumentException("Contrasena invalida");
+        }
+        
+        String encodedPassword = passwordEncoder.encode(passwordParam);
+
+        String sql = "UPDATE user_table SET password_user = ? WHERE id_user = ?";
+
+        try {
+            int rowsAffected = jdbcTemplate.update(sql,encodedPassword, idParam);
+            if (rowsAffected > 0) {
+                return rowsAffected;
             } else {
                 return null;
             }

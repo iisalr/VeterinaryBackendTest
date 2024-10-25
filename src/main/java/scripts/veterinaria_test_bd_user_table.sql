@@ -35,11 +35,14 @@ CREATE TABLE `user_table` (
   `password_user` varchar(300) DEFAULT NULL,
   `status_user` varchar(50) DEFAULT 'ACTIVATED_USER',
   PRIMARY KEY (`id_user`),
+  UNIQUE KEY `email_user_UNIQUE` (`email_user`),
+  UNIQUE KEY `id_document_user_UNIQUE` (`id_document_user`),
+  UNIQUE KEY `phone_user_UNIQUE` (`phone_user`),
   KEY `user_table_ibfk_2` (`status_user`),
   KEY `user_table_ibfk_1` (`type_user`),
   CONSTRAINT `user_table_ibfk_1` FOREIGN KEY (`type_user`) REFERENCES `detail_table` (`code_detail`),
   CONSTRAINT `user_table_ibfk_2` FOREIGN KEY (`status_user`) REFERENCES `detail_table` (`code_detail`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -60,4 +63,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:48
+-- Dump completed on 2024-10-25  2:56:52
