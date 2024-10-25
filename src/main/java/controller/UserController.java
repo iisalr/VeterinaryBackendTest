@@ -32,20 +32,36 @@ public class UserController {
         this.jwtUtil = jwtUtil;
     }
 
+    @GetMapping("/userById")
+    public UserTO getUserById(@RequestParam int idParam) {
+        return userService.getUserById(idParam);
+    }
+
     @GetMapping("/allUsers")
     public List<UserTO> getAllUsers() {
         return userService.getAllUsers();
     }
+    
+    @GetMapping("/usersBySearch")
+    public List<UserTO> getUsersBySearch(@RequestParam String searchPram, @RequestParam String statusPram, @RequestParam String rolPram) {
+        return userService.getUsersByParam(searchPram, statusPram, rolPram);
+    }
 
     @GetMapping("/verifiedUser")
     public ResponseEntity<?> getVerifiedUser(@RequestParam String userPram, @RequestParam String passwordParam) {
+        AuthResponse response;
         UserTO user = userService.getVerifiedUser(userPram, passwordParam);
         if (user != null) {
-            String token = jwtUtil.generateToken(user.getIdUser());
-            AuthResponse response = new AuthResponse(token, user);
-            return ResponseEntity.ok(response);
+            if (user.getStatusUser().getCodeDetail().equals("ACTIVATED_USER")) {
+                String token = jwtUtil.generateToken(user.getIdUser());
+                response = new AuthResponse(token, user);
+                return ResponseEntity.ok(response);
+            } else {
+                return ResponseEntity.status(401).body("Credenciales inválidas");
+            }
         } else {
-            return ResponseEntity.status(401).body("Credenciales inválidas");
+            response = new AuthResponse("", user);
+            return ResponseEntity.ok(response);
         }
     }
 

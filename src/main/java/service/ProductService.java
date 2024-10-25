@@ -64,21 +64,7 @@ public class ProductService {
                     product.getIdProduct()
             );
             if (rowsAffected > 0) {
-                String selectSql = "SELECT * FROM product_table WHERE id_product = ?";
-                DetailService detailService = new DetailService(jdbcTemplate);
-                return jdbcTemplate.queryForObject(selectSql, new Object[]{product.getIdProduct()}, (rs, rowNum) -> new ProductTO(
-                        rs.getInt("id_product"),
-                        rs.getString("name_product"),
-                        rs.getString("description_product"),
-                        rs.getDouble("price_product"),
-                        rs.getInt("stock_product"),
-                        detailService.getDetailByCode(rs.getString("stock_status_product")),
-                        rs.getInt("size_product"),
-                        rs.getString("brand_product"),
-                        detailService.getDetailByCode(rs.getString("type_product")),
-                        rs.getString("image_product"),
-                        detailService.getDetailByCode(rs.getString("status_product"))
-                ));
+                return this.getProductById(product.getIdProduct());
             } else {
                 return null;
             }

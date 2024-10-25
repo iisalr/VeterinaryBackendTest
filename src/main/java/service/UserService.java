@@ -1,5 +1,6 @@
 package service;
 
+import java.util.ArrayList;
 import java.util.List;
 import model.UserTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ public class UserService {
         this.jdbcTemplate = jdbcTemplate;
         this.passwordEncoder = passwordEncoder;
     }
-    
+
     public UserTO getUserById(Integer idUserParam) {
         DetailService detailService = new DetailService(jdbcTemplate);
         if (idUserParam == null && idUserParam <= 0) {
@@ -58,6 +59,48 @@ public class UserService {
         String sql = "SELECT * FROM user_table";
         try {
             return jdbcTemplate.query(sql, (rs, rowNum) -> new UserTO(
+                    rs.getInt("id_user"),
+                    rs.getString("name_user"),
+                    rs.getString("email_user"),
+                    rs.getString("id_document_user"),
+                    rs.getString("phone_user"),
+                    detailService.getDetailByCode(rs.getString("type_user")),
+                    rs.getString("image_user"),
+                    detailService.getDetailByCode(rs.getString("status_user"))
+            ));
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return List.of();
+        }
+    }
+
+    public List<UserTO> getUsersByParam(String searchPram, String statusPram, String rolPram) {
+        DetailService detailService = new DetailService(jdbcTemplate);
+        StringBuilder sql = new StringBuilder("SELECT * FROM user_table");
+        List<Object> params = new ArrayList<>();
+        boolean hasWhereClause = false;
+        if (!searchPram.equals("EMPTY")) {
+            searchPram = "%" + searchPram + "%";
+            sql.append(" WHERE (email_user LIKE ? OR name_user LIKE ? OR id_document_user LIKE ? OR phone_user LIKE ?)");
+            params.add(searchPram);
+            params.add(searchPram);
+            params.add(searchPram);
+            params.add(searchPram);
+            hasWhereClause = true;
+        }
+        if (!statusPram.equals("EMPTY")) {
+            sql.append(hasWhereClause ? " AND" : " WHERE");
+            sql.append(" status_user = ?");
+            params.add(statusPram);
+            hasWhereClause = true;
+        }
+        if (!rolPram.equals("EMPTY")) {
+            sql.append(hasWhereClause ? " AND" : " WHERE");
+            sql.append(" type_user = ?");
+            params.add(rolPram);
+        }
+        try {
+            return jdbcTemplate.query(sql.toString(), params.isEmpty() ? null : params.toArray(), (rs, rowNum) -> new UserTO(
                     rs.getInt("id_user"),
                     rs.getString("name_user"),
                     rs.getString("email_user"),
@@ -170,19 +213,7 @@ public class UserService {
                     user.getIdUser()
             );
             if (rowsAffected > 0) {
-                String selectSql = "SELECT * FROM user_table WHERE id_user = ?";
-                DetailService detailService = new DetailService(jdbcTemplate);
-                return jdbcTemplate.queryForObject(selectSql, new Object[]{user.getIdUser()}, (rs, rowNum) -> new UserTO(
-                        rs.getInt("id_user"),
-                        rs.getString("name_user"),
-                        rs.getString("email_user"),
-                        rs.getString("id_document_user"),
-                        rs.getString("phone_user"),
-                        detailService.getDetailByCode(rs.getString("type_user")),
-                        rs.getString("image_user"),
-                        rs.getString("password_user"),
-                        detailService.getDetailByCode(rs.getString("status_user"))
-                ));
+                return this.getUserById(user.getIdUser());
             } else {
                 return null;
             }
