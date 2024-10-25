@@ -43,14 +43,14 @@ public class UserController {
     }
     
     @GetMapping("/usersBySearch")
-    public List<UserTO> getUsersBySearch(@RequestParam String searchPram, @RequestParam String statusPram, @RequestParam String rolPram) {
-        return userService.getUsersByParam(searchPram, statusPram, rolPram);
+    public List<UserTO> getUsersBySearch(@RequestParam String searchParam, @RequestParam String statusParam, @RequestParam String rolParam) {
+        return userService.getUsersBySearch(searchParam, statusParam, rolParam);
     }
 
     @GetMapping("/verifiedUser")
-    public ResponseEntity<?> getVerifiedUser(@RequestParam String userPram, @RequestParam String passwordParam) {
+    public ResponseEntity<?> getVerifiedUser(@RequestParam String userParam, @RequestParam String passwordParam) {
         AuthResponse response;
-        UserTO user = userService.getVerifiedUser(userPram, passwordParam);
+        UserTO user = userService.getVerifiedUser(userParam, passwordParam);
         if (user != null) {
             if (user.getStatusUser().getCodeDetail().equals("ACTIVATED_USER")) {
                 String token = jwtUtil.generateToken(user.getIdUser());
@@ -66,12 +66,17 @@ public class UserController {
     }
 
     @PostMapping("/createUser")
-    public UserTO createUser(@RequestBody(required = true) UserTO user) {
+    public Integer createUser(@RequestBody(required = true) UserTO user) {
         return userService.createUser(user);
     }
 
     @PutMapping("/updateUser")
     public UserTO updateUser(@RequestBody(required = true) UserTO user) {
         return userService.updateUser(user);
+    }
+    
+    @PutMapping("/updatePassword")
+    public Integer updatePassword(@RequestParam int idParam, @RequestParam String passwordParam) {
+        return userService.updatePassword(idParam, passwordParam);
     }
 }

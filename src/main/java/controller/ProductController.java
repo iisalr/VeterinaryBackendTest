@@ -1,9 +1,11 @@
 package controller;
 
 import configuration.JwtUtil;
+import java.util.List;
 import model.ProductTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,9 +28,29 @@ public class ProductController {
         this.productService = productService;
     }
     
+    @GetMapping("/allProducts")
+    public List<ProductTO> getAllProducts() {
+        return productService.getAllProducts();
+    }
+    
     @GetMapping("/productById")
     public ProductTO getProductById(@RequestParam int idParam) {
         return productService.getProductById(idParam);
+    }
+    
+    @GetMapping("/productsBySearchAdmin")
+    public List<ProductTO> getProductsBySearchAdmin(@RequestParam String searchParam, @RequestParam String statusParam, @RequestParam String stockParam, @RequestParam String typeParam) {
+        return productService.getProductssBySearchAdmin(searchParam, statusParam, stockParam, typeParam);
+    }
+    
+    @GetMapping("/productsBySearchClient")
+    public List<ProductTO> getProductsBySearchClient(@RequestParam String searchParam, @RequestParam String stockParam, @RequestParam String typeParam) {
+        return productService.getProductssBySearchClient(searchParam, stockParam, typeParam);
+    }
+    
+    @PostMapping("/createProduct")
+    public ProductTO createProduct(@RequestBody(required = true) ProductTO product) {
+        return productService.createProduct(product);
     }
     
     @PutMapping("/updateProduct")
