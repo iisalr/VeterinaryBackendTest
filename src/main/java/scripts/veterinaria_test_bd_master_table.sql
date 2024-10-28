@@ -39,7 +39,7 @@ CREATE TABLE `master_table` (
 
 LOCK TABLES `master_table` WRITE;
 /*!40000 ALTER TABLE `master_table` DISABLE KEYS */;
-INSERT INTO `master_table` VALUES (1,'ROL_USER','Roles de usuario'),(2,'STATUS_USER','Estados de usuario'),(3,'STATUS_ORDER','Estados de ordenes'),(4,'STATUS_APPOINTMENT','Estados de citas'),(5,'STATUS_PET','Estados de mascotas'),(6,'STATUS_PRODUCT','Estados de productos'),(7,'TYPE_PRODUCT','Tipos de productos'),(8,'STOCK_PRODUCT','Existencias de productos'),(9,'TYPE_APPOINTMENT','Tipos de citas'),(10,'TYPE_ANIMAL','Tipos de animal');
+INSERT INTO `master_table` VALUES (1, 'ROL_USER', 'Roles de usuario'),(2, 'STATUS_USER', 'Estados de usuario'),(3, 'STATUS_ORDER', 'Estados de ordenes'),(4, 'STATUS_APPOINTMENT', 'Estados de citas'),(5, 'STATUS_PRODUCT', 'Estados de productos'),(6, 'TYPE_PRODUCT', 'Tipos de productos'),(7, 'STOCK_PRODUCT', 'Existencias de productos'),(8, 'TYPE_APPOINTMENT', 'Tipos de citas'),(9, 'TYPE_ANIMAL', 'Tipos de animal');
 /*!40000 ALTER TABLE `master_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
