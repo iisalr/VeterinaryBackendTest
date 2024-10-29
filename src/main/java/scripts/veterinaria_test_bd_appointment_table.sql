@@ -28,7 +28,7 @@ CREATE TABLE `appointment_table` (
   `id_appointment` int NOT NULL AUTO_INCREMENT,
   `user_appointment` int DEFAULT NULL,
   `pet_appointment` varchar(50) DEFAULT NULL,
-  `date_appointment` datetime DEFAULT NULL,
+  `date_appointment` timestamp NULL DEFAULT NULL,
   `type_appointment` varchar(50) DEFAULT 'MEDICAL_APPOINTMENT',
   `status_appointment` varchar(50) DEFAULT 'SCHEDULED_APPOINTMENT',
   `vaccine_information_appointment` varchar(100) DEFAULT NULL,
@@ -60,4 +60,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:49
+-- Dump completed on 2024-10-29  2:17:56

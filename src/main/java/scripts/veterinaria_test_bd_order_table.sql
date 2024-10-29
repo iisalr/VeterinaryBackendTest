@@ -29,6 +29,7 @@ CREATE TABLE `order_table` (
   `user_order` int DEFAULT NULL,
   `products_order` longtext,
   `status_order` varchar(50) DEFAULT 'PENDING_ORDER',
+  `date_order` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_order`),
   KEY `user_order` (`user_order`),
   KEY `order_table_ibfk_2` (`status_order`),
@@ -55,4 +56,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:48
+-- Dump completed on 2024-10-29  2:17:56
