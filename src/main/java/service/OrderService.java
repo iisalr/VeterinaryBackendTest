@@ -32,7 +32,8 @@ public class OrderService {
                     rs.getInt("id_order"),
                     userService.getUserById(rs.getInt("user_order")),
                     rs.getString("products_order"),
-                    detailService.getDetailByCode(rs.getString("status_order"))
+                    detailService.getDetailByCode(rs.getString("status_order")),
+                    rs.getTimestamp("date_order")
             ));
             return order;
         } catch (DataAccessException e) {

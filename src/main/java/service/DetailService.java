@@ -27,6 +27,7 @@ public class DetailService{
             return jdbcTemplate.query(sql, (rs, rowNum) -> new DetailTO(
                     rs.getInt("id_detail"),
                     rs.getString("code_detail"),
+                    rs.getString("value_detail"),
                     rs.getString("description_detail"),
                     masterService.getMasterByCode(rs.getString("master_detail"))
                     
@@ -48,6 +49,7 @@ public class DetailService{
             return jdbcTemplate.queryForObject(sql, new Object[]{detailCode}, (rs, rowNum) -> new DetailTO(
                     rs.getInt("id_detail"),
                     rs.getString("code_detail"),
+                    rs.getString("value_detail"),
                     rs.getString("description_detail"),
                     masterService.getMasterByCode(rs.getString("master_detail"))
             ));
@@ -70,6 +72,7 @@ public class DetailService{
             return jdbcTemplate.query(sql, new Object[]{masterCode}, (rs, rowNum) -> new DetailTO(
                     rs.getInt("id_detail"),
                     rs.getString("code_detail"),
+                    rs.getString("value_detail"),
                     rs.getString("description_detail"),
                     masterService.getMasterByCode(rs.getString("master_detail"))
             ));
