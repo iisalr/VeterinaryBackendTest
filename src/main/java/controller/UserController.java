@@ -36,6 +36,11 @@ public class UserController {
     public UserTO getUserById(@RequestParam int idParam) {
         return userService.getUserById(idParam);
     }
+    
+    @GetMapping("/userByMail")
+    public Integer getUserByMail(@RequestParam String emailUserParam) {
+        return userService.getUserByMail(emailUserParam);
+    }
 
     @GetMapping("/allUsers")
     public List<UserTO> getAllUsers() {
