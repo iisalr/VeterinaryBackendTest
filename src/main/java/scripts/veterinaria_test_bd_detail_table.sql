@@ -27,6 +27,7 @@ DROP TABLE IF EXISTS `detail_table`;
 CREATE TABLE `detail_table` (
   `id_detail` int NOT NULL AUTO_INCREMENT,
   `code_detail` varchar(50) DEFAULT NULL,
+  `value_detail` varchar(50) DEFAULT NULL,
   `description_detail` varchar(50) DEFAULT NULL,
   `master_detail` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_detail`),
@@ -42,7 +43,7 @@ CREATE TABLE `detail_table` (
 
 LOCK TABLES `detail_table` WRITE;
 /*!40000 ALTER TABLE `detail_table` DISABLE KEYS */;
-INSERT INTO `detail_table` VALUES (1,'CLIENT_USER','Usuario tipo cliente','ROL_USER'),(2,'ADMIN_USER','Usuario tipo administrador','ROL_USER'),(3,'ACTIVATED_USER','Usuario en estado activado','STATUS_USER'),(4,'DEACTIVATED_USER','Usuario en estado desactivado','STATUS_USER'),(5,'PENDING_ORDER','Pedido en estado pediente','STATUS_ORDER'),(6,'PREPARING_ORDER','Pedido en estado de preparacion','STATUS_ORDER'),(7,'IN_PROGRESS_ORDER','Pedido en estado en progreso','STATUS_ORDER'),(8,'DELIVERED_ORDER','Pedido en estado en camino','STATUS_ORDER'),(9,'CANCELLED_ORDER','Pedido en estado cancelado','STATUS_ORDER'),(10,'SCHEDULED_APPOINTMENT','Cita en estado agendada','STATUS_APPOINTMENT'),(11,'CANCELLED_APPOINTMENT','Cita en estado cancelada','STATUS_APPOINTMENT'),(12,'COMPLETED_APPOINTMENT','Cita en estado completada','STATUS_APPOINTMENT'),(13,'VACCINATION_APPOINTMENT','Cita tipo vacunacion','TYPE_APPOINTMENT'),(14,'MEDICAL_APPOINTMENT','Cita tipo consulta medica','TYPE_APPOINTMENT'),(15,'CAT_ANIMAL_APPOINTMENT','Cita de animal tipo gato','TYPE_ANIMAL'),(16,'DOG_ANIMAL_APPOINTMENT','Cita de animal tipo perro','TYPE_ANIMAL'),(17,'ACTIVED_PRODUCT','Producto en estado activo','STATUS_PRODUCT'),(18,'INACTIVED_PRODUCT','Producto en estado inactivo','STATUS_PRODUCT'),(19,'NOT_IN_STOCK_PRODUCT','Producto sin existencias','STOCK_PRODUCT'),(20,'IN_STOCK_PRODUCT','Producto con existencias','STOCK_PRODUCT'),(21,'FOOD_PRODUCT','Producto tipo alimento','TYPE_PRODUCT'),(22,'PHARMACY_PRODUCT','Producto tipo medico','TYPE_PRODUCT'),(23,'SUPPLIES_PRODUCT','Producto tipo accesorio','TYPE_PRODUCT'),(24,'COMPLETED_ORDER','Pedido en estado completado','STATUS_ORDER');
+INSERT INTO `detail_table` VALUES (1,'CLIENT_USER','Cliente','Usuario tipo cliente','ROL_USER'),(2,'ADMIN_USER','Administrador','Usuario tipo administrador','ROL_USER'),(3,'ACTIVATED_USER','Activo','Usuario en estado activado','STATUS_USER'),(4,'DEACTIVATED_USER','Inactivo','Usuario en estado desactivado','STATUS_USER'),(5,'PENDING_ORDER','Pendiente','Pedido en estado pediente','STATUS_ORDER'),(6,'PREPARING_ORDER','En preparacion','Pedido en estado de preparacion','STATUS_ORDER'),(7,'IN_PROCESS_ORDER','En proceso','Pedido en estado en proceso','STATUS_ORDER'),(8,'DELIVERED_ORDER','En camino','Pedido en estado en camino','STATUS_ORDER'),(9,'CANCELLED_ORDER','Cancelado','Pedido en estado cancelado','STATUS_ORDER'),(10,'SCHEDULED_APPOINTMENT','Agendada','Cita en estado agendada','STATUS_APPOINTMENT'),(11,'CANCELLED_APPOINTMENT','Cancelada','Cita en estado cancelada','STATUS_APPOINTMENT'),(12,'COMPLETED_APPOINTMENT','Completada','Cita en estado completada','STATUS_APPOINTMENT'),(13,'VACCINATION_APPOINTMENT','Vacunacion','Cita tipo vacunacion','TYPE_APPOINTMENT'),(14,'MEDICAL_APPOINTMENT','Consulta medica','Cita tipo consulta medica','TYPE_APPOINTMENT'),(15,'CAT_ANIMAL_APPOINTMENT','Gato','Cita de animal tipo gato','TYPE_ANIMAL'),(16,'DOG_ANIMAL_APPOINTMENT','Perro','Cita de animal tipo perro','TYPE_ANIMAL'),(17,'ACTIVED_PRODUCT','Activo','Producto en estado activo','STATUS_PRODUCT'),(18,'INACTIVED_PRODUCT','Inactivo','Producto en estado inactivo','STATUS_PRODUCT'),(19,'NOT_IN_STOCK_PRODUCT','Sin existencias','Producto sin existencias','STOCK_PRODUCT'),(20,'IN_STOCK_PRODUCT','Con existencias','Producto con existencias','STOCK_PRODUCT'),(21,'FOOD_PRODUCT','Alimento','Producto tipo alimento','TYPE_PRODUCT'),(22,'PHARMACY_PRODUCT','Medico','Producto tipo medico','TYPE_PRODUCT'),(23,'SUPPLIES_PRODUCT','Accesorio','Producto tipo accesorio','TYPE_PRODUCT'),(24,'COMPLETED_ORDER','Completado','Pedido en estado completado','STATUS_ORDER');
 /*!40000 ALTER TABLE `detail_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -55,4 +56,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:49
+-- Dump completed on 2024-10-30 14:56:23

@@ -42,7 +42,7 @@ CREATE TABLE `user_table` (
   KEY `user_table_ibfk_1` (`type_user`),
   CONSTRAINT `user_table_ibfk_1` FOREIGN KEY (`type_user`) REFERENCES `detail_table` (`code_detail`),
   CONSTRAINT `user_table_ibfk_2` FOREIGN KEY (`status_user`) REFERENCES `detail_table` (`code_detail`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -51,6 +51,7 @@ CREATE TABLE `user_table` (
 
 LOCK TABLES `user_table` WRITE;
 /*!40000 ALTER TABLE `user_table` DISABLE KEYS */;
+INSERT INTO `user_table` VALUES (1,'Sebastián Velázquez Guillén','sebastian.velazquez@ulatina.net','119200862','88493715','ADMIN_USER','','$2a$10$4oGdtEBlYWOmF0xXgGbCeuez3/PHV9EgVaaW5PUvA9idkDuZQ5J1e','ACTIVATED_USER');
 /*!40000 ALTER TABLE `user_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -63,4 +64,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-25  2:56:52
+-- Dump completed on 2024-10-30 14:56:23
