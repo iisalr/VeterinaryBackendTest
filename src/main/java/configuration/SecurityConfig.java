@@ -22,6 +22,7 @@ public class SecurityConfig {
                 .requestMatchers("/users/verifiedUser").permitAll()
                 .requestMatchers("/users/createUser").permitAll()
                 .requestMatchers("/users/updatePassword").permitAll()
+                .requestMatchers("/users/userByMail").permitAll()
                 .requestMatchers("/users/**").authenticated()
                 .requestMatchers("/masters/**").authenticated()
                 .requestMatchers("/details/**").authenticated()

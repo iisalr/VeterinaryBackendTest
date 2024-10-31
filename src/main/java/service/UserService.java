@@ -53,6 +53,23 @@ public class UserService {
             return null;
         }
     }
+    
+    public Integer getUserByMail(String emailUserParam) {
+        if (!StringUtils.hasText(emailUserParam)) {
+            throw new IllegalArgumentException("Los valores no pueden estar vacíos");
+        }
+        String sql = "SELECT id_user FROM user_table WHERE email_user = ?";
+        try {
+            Integer userId = jdbcTemplate.queryForObject(sql, new Object[]{emailUserParam}, (rs, rowNum) -> rs.getInt("id_user"));
+            return userId;
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return null;
+        } catch (Exception e) {
+            System.err.println("Ocurrió un error inesperado: " + e.getMessage());
+            return null;
+        }
+    }
 
     public List<UserTO> getAllUsers() {
         DetailService detailService = new DetailService(jdbcTemplate);
