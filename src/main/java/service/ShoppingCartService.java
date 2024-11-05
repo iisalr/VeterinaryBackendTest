@@ -126,4 +126,33 @@ public class ShoppingCartService {
             throw new RuntimeException("Error al actualizar el carrito de compras", e);
         }
     }
+    
+    public ShoppingCartTO createShoppingCart(ShoppingCartTO shoppingCart) {
+        if (shoppingCart == null || shoppingCart.getUserShoppingCart() == null) {
+            throw new IllegalArgumentException("Carrito de compras o usuario inválido");
+        }
+
+        String sql = "INSERT INTO shopping_cart_table (user_shopping_cart, products_shopping_cart) VALUES (?, ?)";
+
+        try {
+            int rowsAffected = jdbcTemplate.update(sql,
+                    shoppingCart.getUserShoppingCart().getIdUser(),
+                    shoppingCart.getProductsShoppingCart()
+            );
+
+            if (rowsAffected > 0) {
+                String sqlGetLastInsert = "SELECT * FROM shopping_cart_table WHERE id_shopping_cart = LAST_INSERT_ID()";
+                return jdbcTemplate.queryForObject(sqlGetLastInsert, (rs, rowNum) -> new ShoppingCartTO(
+                        rs.getInt("id_shopping_cart"),
+                        shoppingCart.getUserShoppingCart(),
+                        shoppingCart.getProductsShoppingCart()
+                ));
+            } else {
+                return null;
+            }
+
+        } catch (DataAccessException e) {
+            throw new RuntimeException("Error al crear el carrito de compras", e);
+        }
+    }
 }
