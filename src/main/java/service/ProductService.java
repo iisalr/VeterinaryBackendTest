@@ -116,34 +116,48 @@ public class ProductService {
         }
     }
 
-    public List<ProductTO> getProductssBySearchClient(String searchParam, String stockParam, String typeParam) {
+    public List<ProductTO> getProductsBySearchClient(String searchParam, String foodTypeParam, String medicalTypeParam, String suppliesTypeParam, String orderByParam) {
         DetailService detailService = new DetailService(jdbcTemplate);
-        StringBuilder sql = new StringBuilder("SELECT * FROM product_table");
+        StringBuilder sql = new StringBuilder("SELECT * FROM product_table WHERE status_product = ?");
         List<Object> params = new ArrayList<>();
-        boolean hasWhereClause = false;
+        params.add("ACTIVED_PRODUCT");
+
         if (!searchParam.equals("EMPTY")) {
             searchParam = "%" + searchParam + "%";
-            sql.append(" WHERE (name_product LIKE ? OR brand_product LIKE ?)");
+            sql.append(" AND (name_product LIKE ? OR brand_product LIKE ?)");
             params.add(searchParam);
             params.add(searchParam);
-            hasWhereClause = true;
         }
-        if (!stockParam.equals("EMPTY")) {
-            sql.append(hasWhereClause ? " AND" : " WHERE");
-            sql.append(" stock_status_product = ?");
-            params.add(stockParam);
-            hasWhereClause = true;
+
+        if (!foodTypeParam.equals("EMPTY") || !medicalTypeParam.equals("EMPTY") || !suppliesTypeParam.equals("EMPTY")) {
+            sql.append(" AND (");
+            boolean addedType = false;
+            if (!foodTypeParam.equals("EMPTY")) {
+                sql.append("type_product = ?");
+                params.add("FOOD_PRODUCT");
+                addedType = true;
+            }
+            if (!medicalTypeParam.equals("EMPTY")) {
+                if (addedType) {
+                    sql.append(" OR ");
+                }
+                sql.append("type_product = ?");
+                params.add("PHARMACY_PRODUCT");
+                addedType = true;
+            }
+            if (!suppliesTypeParam.equals("EMPTY")) {
+                if (addedType) {
+                    sql.append(" OR ");
+                }
+                sql.append("type_product = ?");
+                params.add("SUPPLIES_PRODUCT");
+            }
+            sql.append(")");
         }
-        if (!typeParam.equals("EMPTY")) {
-            sql.append(hasWhereClause ? " AND" : " WHERE");
-            sql.append(" type_product = ?");
-            params.add(typeParam);
-            hasWhereClause = true;
+
+        if (!orderByParam.equals("EMPTY")) {
+            sql.append(" ORDER BY price_product ").append(orderByParam);
         }
-        String statusParam = "ACTIVED_PRODUCT";
-        sql.append(hasWhereClause ? " AND" : " WHERE");
-        sql.append(" status_product = ?");
-        params.add(statusParam);
         try {
             return jdbcTemplate.query(sql.toString(), params.isEmpty() ? null : params.toArray(), (rs, rowNum) -> new ProductTO(
                     rs.getInt("id_product"),

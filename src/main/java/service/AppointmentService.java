@@ -1,5 +1,6 @@
 package service;
 
+import java.sql.Timestamp;
 import java.util.List;
 import model.AppointmentTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -105,5 +106,9 @@ public class AppointmentService {
             System.err.println("Error al actualizar la cita: " + e.getMessage());
             throw new RuntimeException("Error al actualizar la cita", e);
         }
+    }
+    
+    public List<Timestamp> getAppointmentsDateTime(Timestamp localDateTime){
+        return null;
     }
 }
