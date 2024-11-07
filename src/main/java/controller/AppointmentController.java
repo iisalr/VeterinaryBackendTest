@@ -1,5 +1,6 @@
 package controller;
 
+import java.sql.Timestamp;
 import java.util.List;
 import model.AppointmentTO;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -48,5 +49,9 @@ public class AppointmentController {
     public AppointmentTO updateAppointment(@RequestBody AppointmentTO appointment) {
         return appointmentService.updateAppointment(appointment);
     }
-
+    
+    @GetMapping("/datesAppointments")
+    public List<Timestamp> datesAppointments(@RequestParam Timestamp localDateTime){
+        return appointmentService.getAppointmentsDateTime(localDateTime);
+    }
 }

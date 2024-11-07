@@ -44,8 +44,8 @@ public class ProductController {
     }
     
     @GetMapping("/productsBySearchClient")
-    public List<ProductTO> getProductsBySearchClient(@RequestParam String searchParam, @RequestParam String stockParam, @RequestParam String typeParam) {
-        return productService.getProductssBySearchClient(searchParam, stockParam, typeParam);
+    public List<ProductTO> getProductsBySearchClient(@RequestParam String searchParam, @RequestParam String foodTypeParam, @RequestParam String medicalTypeParam, @RequestParam String suppliesTypeParam, @RequestParam String orderByParam) {
+        return productService.getProductsBySearchClient(searchParam, foodTypeParam, medicalTypeParam, suppliesTypeParam, orderByParam);
     }
     
     @PostMapping("/createProduct")
