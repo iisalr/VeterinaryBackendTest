@@ -5,7 +5,6 @@ import java.util.List;
 import model.ProductTO;
 import model.ShoppingCartProduct;
 import model.ShoppingCartTO;
-import model.UserTO;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -39,11 +38,11 @@ public class ShoppingCartService {
     }
 }
 
-    public ShoppingCartTO getShoppingCartByUser(UserTO user) {
+    public ShoppingCartTO getShoppingCartByUser(Integer idUserParam) {
         UserService detailService = new UserService(jdbcTemplate, null);
         String sql = "SELECT * FROM shopping_cart_table WHERE user_shopping_cart = ?";
         try {
-            return jdbcTemplate.queryForObject(sql, new Object[]{user.getIdUser()}, (rs, rowNum) -> new ShoppingCartTO(
+            return jdbcTemplate.queryForObject(sql, new Object[]{idUserParam}, (rs, rowNum) -> new ShoppingCartTO(
                     rs.getInt("id_shopping_cart"),
                     detailService.getUserById(rs.getInt("user_shopping_cart")),
                     rs.getString("products_shopping_cart")
