@@ -107,8 +107,21 @@ public class AppointmentService {
             throw new RuntimeException("Error al actualizar la cita", e);
         }
     }
-    
-    public List<Timestamp> getAppointmentsDateTime(Timestamp localDateTime){
-        return null;
+
+    public List<Timestamp> getAppointmentsDateTime(Timestamp localDateTime) {
+        String sql = "SELECT date_appointment FROM appointment_table "
+                + "WHERE date_appointment > ? "
+                + "AND status_appointment != 'CANCELLED_APPOINTMENT' "
+                + "ORDER BY date_appointment";
+
+        try {
+            return jdbcTemplate.query(sql,
+                    new Object[]{localDateTime},
+                    (rs, rowNum) -> rs.getTimestamp("date_appointment")
+            );
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return List.of();
+        }
     }
 }

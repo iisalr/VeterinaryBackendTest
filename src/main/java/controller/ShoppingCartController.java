@@ -1,7 +1,6 @@
 package controller;
 
 import model.ShoppingCartTO;
-import model.UserTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,8 +32,8 @@ public class ShoppingCartController {
     }
     
     @GetMapping("/shoppingCartByUser")
-    public ShoppingCartTO getShoppingCartByUser(@RequestBody(required = true) UserTO user) {
-        return shoppingCartService.getShoppingCartByUser(user);
+    public ShoppingCartTO getShoppingCartByUser(@RequestParam Integer idUserParam) {
+        return shoppingCartService.getShoppingCartByUser(idUserParam);
     }
     
     @GetMapping("/productsByShoppingCart")
