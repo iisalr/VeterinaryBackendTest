@@ -32,14 +32,17 @@ CREATE TABLE `appointment_table` (
   `type_appointment` varchar(50) DEFAULT 'MEDICAL_APPOINTMENT',
   `status_appointment` varchar(50) DEFAULT 'SCHEDULED_APPOINTMENT',
   `vaccine_information_appointment` varchar(100) DEFAULT NULL,
+  `establishment_appointment` int DEFAULT NULL,
   PRIMARY KEY (`id_appointment`),
   KEY `user_appointment` (`user_appointment`),
   KEY `appointment_table_ibfk_2_idx` (`pet_appointment`),
   KEY `appointment_table_ibfk_3` (`status_appointment`),
+  KEY `appointment_table_ibfk_4_idx` (`establishment_appointment`),
   CONSTRAINT `appointment_table_ibfk_1` FOREIGN KEY (`user_appointment`) REFERENCES `user_table` (`id_user`),
   CONSTRAINT `appointment_table_ibfk_2` FOREIGN KEY (`pet_appointment`) REFERENCES `detail_table` (`code_detail`),
-  CONSTRAINT `appointment_table_ibfk_3` FOREIGN KEY (`status_appointment`) REFERENCES `detail_table` (`code_detail`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  CONSTRAINT `appointment_table_ibfk_3` FOREIGN KEY (`status_appointment`) REFERENCES `detail_table` (`code_detail`),
+  CONSTRAINT `appointment_table_ibfk_4` FOREIGN KEY (`establishment_appointment`) REFERENCES `establishment_table` (`id_establishment`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -60,4 +63,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-29  2:17:56
+-- Dump completed on 2024-11-10 11:27:20
