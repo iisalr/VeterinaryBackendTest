@@ -18,4 +18,5 @@ service\AppointmentService.class
 service\OrderService.class
 service\ProductService.class
 controller\OrderController.class
+service\EstablishmentService.class
 Application.class

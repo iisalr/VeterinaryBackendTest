@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import service.AppointmentService;
 
 /**
@@ -37,6 +36,31 @@ public class AppointmentController {
     @GetMapping("/allAppointments")
     public List<AppointmentTO> getAllAppointments() {
         return appointmentService.getAllAppointments();
+    }
+
+    @GetMapping("/adminAppointments")
+    public List<AppointmentTO> getAdminAppointments(
+            @RequestParam(required = false) String firstExactlyDateTime,
+            @RequestParam(required = false) String secondExactlyDateTime,
+            @RequestParam(required = false, defaultValue = "EMPTY") String appointmentTypeParam,
+            @RequestParam(required = false) Integer establishmentIdParam) {
+
+        Timestamp firstTimestamp = null;
+        Timestamp secondTimestamp = null;
+
+        if (firstExactlyDateTime != null && !firstExactlyDateTime.isEmpty()) {
+            firstTimestamp = Timestamp.valueOf(firstExactlyDateTime);
+        }
+
+        if (secondExactlyDateTime != null && !secondExactlyDateTime.isEmpty()) {
+            secondTimestamp = Timestamp.valueOf(secondExactlyDateTime);
+        }
+
+        return appointmentService.getAdminAppointments(
+                firstTimestamp,
+                secondTimestamp,
+                appointmentTypeParam,
+                establishmentIdParam);
     }
 
     @PostMapping("/createAppointment")
