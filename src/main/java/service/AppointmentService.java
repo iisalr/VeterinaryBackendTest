@@ -66,11 +66,11 @@ public class AppointmentService {
         }
     }
 
-    // Crear una nueva cita
-    public Integer createAppointment(AppointmentTO appointment) {
+    public AppointmentTO createAppointment(AppointmentTO appointment) {
+        UserService userService = new UserService(jdbcTemplate, null);
         String sql = "INSERT INTO appointment_table (user_appointment, pet_appointment, date_appointment, type_appointment, status_appointment, vaccine_information_appointment) VALUES (?, ?, ?, ?, ?, ?)";
         try {
-            return jdbcTemplate.update(sql,
+            int rowsAffected = jdbcTemplate.update(sql,
                     appointment.getUserAppointment().getIdUser(),
                     appointment.getPetAppointment().getCodeDetail(),
                     appointment.getDateAppointment(),
@@ -78,13 +78,28 @@ public class AppointmentService {
                     appointment.getStatusAppointment().getCodeDetail(),
                     appointment.getVaccineInformationAppointment()
             );
+            if (rowsAffected > 0) {
+                String getIdSql = "SELECT LAST_INSERT_ID()";
+                int newAppointmentId = jdbcTemplate.queryForObject(getIdSql, Integer.class);
+                String selectSql = "SELECT * FROM appointment_table WHERE id_appointment = ?";
+                DetailService detailService = new DetailService(jdbcTemplate);
+                return jdbcTemplate.queryForObject(selectSql, new Object[]{newAppointmentId}, (rs, rowNum) -> new AppointmentTO(
+                        rs.getInt("id_appointment"),
+                        userService.getUserById(rs.getInt("user_appointment")),
+                        detailService.getDetailByCode(rs.getString("pet_appointment")),
+                        rs.getTimestamp("date_appointment"),
+                        detailService.getDetailByCode(rs.getString("type_appointment")),
+                        detailService.getDetailByCode(rs.getString("status_appointment")),
+                        rs.getString("vaccine_information_appointment")
+                ));
+            }
+            return null;
         } catch (DataAccessException e) {
             System.err.println("Error al crear la cita: " + e.getMessage());
             throw new RuntimeException("Error al crear la cita", e);
         }
     }
 
-    // Actualizar una cita existente
     public AppointmentTO updateAppointment(AppointmentTO appointment) {
         if (appointment == null || appointment.getIdAppointment() <= 0) {
             throw new IllegalArgumentException("Cita invÃ¡lida o ID faltante");

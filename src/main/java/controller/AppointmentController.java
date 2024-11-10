@@ -40,9 +40,8 @@ public class AppointmentController {
     }
 
     @PostMapping("/createAppointment")
-    public ResponseEntity<Integer> createAppointment(@RequestBody AppointmentTO appointment) {
-        Integer result = appointmentService.createAppointment(appointment);
-        return ResponseEntity.ok(result);
+    public AppointmentTO createAppointment(@RequestBody AppointmentTO appointment) {
+        return appointmentService.createAppointment(appointment);
     }
 
     @PutMapping("/updateAppointment")
