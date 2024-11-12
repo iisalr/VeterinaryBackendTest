@@ -1,5 +1,7 @@
 package service;
 
+import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 import model.OrderTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,6 +56,85 @@ public class OrderService {
         String sql = "SELECT * FROM order_table";
         try {
             return jdbcTemplate.query(sql, (rs, rowNum) -> new OrderTO(
+                    rs.getInt("id_order"),
+                    userService.getUserById(rs.getInt("user_order")),
+                    rs.getString("products_order"),
+                    detailService.getDetailByCode(rs.getString("status_order")),
+                    rs.getTimestamp("date_order")
+            ));
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return List.of();
+        }
+    }
+
+    public List<OrderTO> getOrdersBySearchAdmin(Timestamp firstExactlyDateTime, Timestamp secondExactlyDateTime, String statusParam) {
+        DetailService detailService = new DetailService(jdbcTemplate);
+        UserService userService = new UserService(jdbcTemplate, null);
+        StringBuilder sql = new StringBuilder("SELECT * FROM order_table");
+        List<Object> params = new ArrayList<>();
+        boolean hasWhere = false;
+        if (firstExactlyDateTime != null) {
+            if (secondExactlyDateTime != null) {
+                if (!hasWhere) {
+                    sql.append(" WHERE");
+                    hasWhere = true;
+                } else {
+                    sql.append(" AND");
+                }
+                sql.append(" date_order BETWEEN ? AND ?");
+                params.add(firstExactlyDateTime);
+                params.add(secondExactlyDateTime);
+            }
+        }
+        if (!statusParam.equals("EMPTY")) {
+            if (!hasWhere) {
+                sql.append(" WHERE");
+                hasWhere = true;
+            } else {
+                sql.append(" AND");
+            }
+            sql.append(" status_order = ?");
+            params.add(statusParam);
+        }
+        sql.append(" ORDER BY date_order DESC");
+        try {
+            return jdbcTemplate.query(sql.toString(), params.toArray(), (rs, rowNum) -> new OrderTO(
+                    rs.getInt("id_order"),
+                    userService.getUserById(rs.getInt("user_order")),
+                    rs.getString("products_order"),
+                    detailService.getDetailByCode(rs.getString("status_order")),
+                    rs.getTimestamp("date_order")
+            ));
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return List.of();
+        }
+    }
+
+    public List<OrderTO> getOrdersBySearchClient(Integer userParam, Timestamp firstExactlyDateTime, Timestamp secondExactlyDateTime, String statusParam) {
+        DetailService detailService = new DetailService(jdbcTemplate);
+        UserService userService = new UserService(jdbcTemplate, null);
+        StringBuilder sql = new StringBuilder("SELECT * FROM order_table WHERE user_order = ? ");
+        List<Object> params = new ArrayList<>();
+        params.add(userParam);
+        if (firstExactlyDateTime != null) {
+            if (secondExactlyDateTime != null) {
+                sql.append(" AND date_order BETWEEN ? AND ?");
+                params.add(firstExactlyDateTime);
+                params.add(secondExactlyDateTime);
+            } else {
+                sql.append(" AND DATE(date_order) = DATE(?)");
+                params.add(firstExactlyDateTime);
+            }
+        }
+        if (!statusParam.equals("EMPTY")) {
+            sql.append(" AND status_order = ?");
+            params.add(statusParam);
+        }
+        sql.append(" ORDER BY date_order DESC");
+        try {
+            return jdbcTemplate.query(sql.toString(), params.isEmpty() ? null : params.toArray(), (rs, rowNum) -> new OrderTO(
                     rs.getInt("id_order"),
                     userService.getUserById(rs.getInt("user_order")),
                     rs.getString("products_order"),

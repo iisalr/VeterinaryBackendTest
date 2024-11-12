@@ -1,5 +1,6 @@
 package controller;
 
+import java.sql.Timestamp;
 import java.util.List;
 import model.OrderTO;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,6 +36,16 @@ public class OrderController {
     @GetMapping("/allOrders")
     public List<OrderTO> getAllOrders() {
         return orderService.getAllOrders();
+    }
+
+    @GetMapping("/ordersBySearchAdmin")
+    public List<OrderTO> getOrdersBySearchAdmin(@RequestParam (required = false) Timestamp firstExactlyDateTime, @RequestParam (required = false) Timestamp secondExactlyDateTime, @RequestParam String statusParam) {
+        return orderService.getOrdersBySearchAdmin(firstExactlyDateTime, secondExactlyDateTime, statusParam);
+    }
+
+    @GetMapping("/ordersBySearchClient")
+    public List<OrderTO> getOrdersBySearchClient(@RequestParam Integer userParam,@RequestParam (required = false) Timestamp firstExactlyDateTime, @RequestParam (required = false) Timestamp secondExactlyDateTime, @RequestParam String statusParam) {
+        return orderService.getOrdersBySearchClient(userParam, firstExactlyDateTime, secondExactlyDateTime, statusParam);
     }
 
     @PostMapping("/createOrder")

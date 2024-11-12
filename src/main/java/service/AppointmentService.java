@@ -83,7 +83,6 @@ public class AppointmentService {
             hasWhereClause = true;
 
             if (secondExactlyDateTime != null) {
-                // Rango de fechas
                 sql.append(" date_appointment BETWEEN ? AND ?");
                 params.add(firstExactlyDateTime);
                 params.add(secondExactlyDateTime);
