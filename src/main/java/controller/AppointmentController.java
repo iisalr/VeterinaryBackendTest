@@ -73,8 +73,8 @@ public class AppointmentController {
         return appointmentService.updateAppointment(appointment);
     }
 
-    @GetMapping("/datesAppointments")
-    public List<Timestamp> datesAppointments(@RequestParam Timestamp localDateTime) {
-        return appointmentService.getAppointmentsDateTime(localDateTime);
+    @GetMapping("/datesAppointmentsByEstablishment")
+    public List<Timestamp> datesAppointmentsByEstablishment(@RequestParam Timestamp localDateTime, @RequestParam Integer establishmentIdParam) {
+        return appointmentService.getAppointmentsDateTimeByEstablishment(localDateTime, establishmentIdParam);
     }
 }

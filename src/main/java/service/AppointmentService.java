@@ -183,15 +183,16 @@ public class AppointmentService {
         }
     }
 
-    public List<Timestamp> getAppointmentsDateTime(Timestamp localDateTime) {
+    public List<Timestamp> getAppointmentsDateTimeByEstablishment(Timestamp localDateTime, Integer establishmentIdParam) {
         String sql = "SELECT date_appointment FROM appointment_table "
                 + "WHERE date_appointment > ? "
                 + "AND status_appointment != 'CANCELLED_APPOINTMENT' "
+                + "AND establishment_appointment = ? "
                 + "ORDER BY date_appointment";
 
         try {
             return jdbcTemplate.query(sql,
-                    new Object[]{localDateTime},
+                    new Object[]{localDateTime, establishmentIdParam},
                     (rs, rowNum) -> rs.getTimestamp("date_appointment")
             );
         } catch (DataAccessException e) {
