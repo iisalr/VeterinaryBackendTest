@@ -8,6 +8,7 @@ service\UserService.class
 configuration\PasswordEncoderConfig.class
 controller\ProductController.class
 service\CustomUserDetailsService.class
+controller\EstablishmentController.class
 service\MasterService.class
 controller\DetailController.class
 configuration\JwtUtil.class
