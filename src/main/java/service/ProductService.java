@@ -223,8 +223,13 @@ public class ProductService {
     }
 
     public ProductTO updateProduct(ProductTO product) {
+        DetailService detailService = new DetailService(jdbcTemplate);
         if (product == null || product.getIdProduct() <= 0) {
             throw new IllegalArgumentException("Producto invalido");
+        }
+        if(product.getStockProduct() <= 0){
+            product.setStockProduct(0);
+            product.setStockStatusProduct(detailService.getDetailByCode("INACTIVED_PRODUCT"));
         }
 
         String sql = "UPDATE product_table SET name_product = ?, description_product = ?,"
