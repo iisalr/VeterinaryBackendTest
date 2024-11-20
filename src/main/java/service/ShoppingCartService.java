@@ -76,7 +76,7 @@ public class ShoppingCartService {
 
                     ProductTO productToAdd = productService.getProductById(Integer.parseInt(id));
 
-                    if (productToAdd != null && !productToAdd.getStatusProduct().getCodeDetail().equals("INACTIVED_PRODUCT")) {
+                    if (productToAdd != null && !productToAdd.getStatusProduct().getCodeDetail().equals("INACTIVED_PRODUCT") && !(productToAdd.getStockProduct() > 0)) {
                         productList.add(new ShoppingCartProduct(productToAdd, Integer.parseInt(count)));
 
                         if (updatedProductString.length() > 0) {
