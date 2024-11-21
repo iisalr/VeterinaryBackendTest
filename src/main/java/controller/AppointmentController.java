@@ -1,6 +1,10 @@
 package controller;
 
 import java.sql.Timestamp;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import model.AppointmentTO;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -74,7 +78,17 @@ public class AppointmentController {
     }
 
     @GetMapping("/datesAppointmentsByEstablishment")
-    public List<Timestamp> datesAppointmentsByEstablishment(@RequestParam Timestamp localDateTime, @RequestParam Integer establishmentIdParam) {
-        return appointmentService.getAppointmentsDateTimeByEstablishment(localDateTime, establishmentIdParam);
+    public List<Timestamp> datesAppointmentsByEstablishment(
+            @RequestParam("localDateTime") String localDateTime,
+            @RequestParam("establishmentIdParam") Integer establishmentIdParam) {
+
+        try {
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            Date date = dateFormat.parse(localDateTime);
+            Timestamp timestamp = new Timestamp(date.getTime());
+            return appointmentService.getAppointmentsDateTimeByEstablishment(timestamp, establishmentIdParam);
+        } catch (ParseException e) {
+            throw new IllegalArgumentException("Invalid date format");
+        }
     }
 }

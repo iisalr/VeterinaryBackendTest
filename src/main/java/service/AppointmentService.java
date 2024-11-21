@@ -125,7 +125,7 @@ public class AppointmentService {
 
     public AppointmentTO createAppointment(AppointmentTO appointment) {
         UserService userService = new UserService(jdbcTemplate, null);
-        String sql = "INSERT INTO appointment_table (user_appointment, pet_appointment, date_appointment, type_appointment, status_appointment, vaccine_information_appointment) VALUES (?, ?, ?, ?, ?, ?)";
+       String sql = "INSERT INTO appointment_table (user_appointment, pet_appointment, date_appointment, type_appointment, status_appointment, vaccine_information_appointment, establishment_appointment) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try {
             int rowsAffected = jdbcTemplate.update(sql,
                     appointment.getUserAppointment().getIdUser(),
