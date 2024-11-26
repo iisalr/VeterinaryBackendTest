@@ -82,9 +82,18 @@ public class OrderService {
                 } else {
                     sql.append(" AND");
                 }
-                sql.append(" date_order BETWEEN ? AND ?");
+                sql.append(" DATE(date_order) >= ? AND DATE(date_order) <= ?");
                 params.add(firstExactlyDateTime);
                 params.add(secondExactlyDateTime);
+            }else{
+                if (!hasWhere) {
+                    sql.append(" WHERE");
+                    hasWhere = true;
+                } else {
+                    sql.append(" AND");
+                }
+                sql.append(" DATE(date_order) = ?");
+                params.add(firstExactlyDateTime);
             }
         }
         if (!statusParam.equals("EMPTY")) {
@@ -120,11 +129,11 @@ public class OrderService {
         params.add(userParam);
         if (firstExactlyDateTime != null) {
             if (secondExactlyDateTime != null) {
-                sql.append(" AND date_order BETWEEN ? AND ?");
+                sql.append(" AND DATE(date_order) >= ? AND DATE(date_order) <= ?");
                 params.add(firstExactlyDateTime);
                 params.add(secondExactlyDateTime);
             } else {
-                sql.append(" AND DATE(date_order) = DATE(?)");
+                sql.append(" AND DATE(date_order) = ?");
                 params.add(firstExactlyDateTime);
             }
         }

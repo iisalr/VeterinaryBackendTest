@@ -1,6 +1,10 @@
 package controller;
 
 import java.sql.Timestamp;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import model.OrderTO;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,13 +43,56 @@ public class OrderController {
     }
 
     @GetMapping("/ordersBySearchAdmin")
-    public List<OrderTO> getOrdersBySearchAdmin(@RequestParam (required = false) Timestamp firstExactlyDateTime, @RequestParam (required = false) Timestamp secondExactlyDateTime, @RequestParam String statusParam) {
-        return orderService.getOrdersBySearchAdmin(firstExactlyDateTime, secondExactlyDateTime, statusParam);
+    public List<OrderTO> getOrdersBySearchAdmin(
+            @RequestParam(required = false) String firstExactlyDateTime,
+            @RequestParam(required = false) String secondExactlyDateTime,
+            @RequestParam String statusParam) {
+        try {
+            Timestamp firstTimeStamp = null;
+            Timestamp secondTimeStamp = null;
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+
+            if (firstExactlyDateTime != null && !firstExactlyDateTime.isEmpty()) {
+                Date firstDate = dateFormat.parse(firstExactlyDateTime);
+                firstTimeStamp = new Timestamp(firstDate.getTime());
+            }
+
+            if (secondExactlyDateTime != null && !secondExactlyDateTime.isEmpty()) {
+                Date secondDate = dateFormat.parse(secondExactlyDateTime);
+                secondTimeStamp = new Timestamp(secondDate.getTime());
+            }
+
+            return orderService.getOrdersBySearchAdmin(firstTimeStamp, secondTimeStamp, statusParam);
+        } catch (ParseException e) {
+            throw new IllegalArgumentException("Invalid date format");
+        }
     }
 
     @GetMapping("/ordersBySearchClient")
-    public List<OrderTO> getOrdersBySearchClient(@RequestParam Integer userParam,@RequestParam (required = false) Timestamp firstExactlyDateTime, @RequestParam (required = false) Timestamp secondExactlyDateTime, @RequestParam String statusParam) {
-        return orderService.getOrdersBySearchClient(userParam, firstExactlyDateTime, secondExactlyDateTime, statusParam);
+    public List<OrderTO> getOrdersBySearchClient(
+            @RequestParam Integer userParam,
+            @RequestParam(required = false) String firstExactlyDateTime,
+            @RequestParam(required = false) String secondExactlyDateTime,
+            @RequestParam String statusParam) {
+        try {
+            Timestamp firstTimeStamp = null;
+            Timestamp secondTimeStamp = null;
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+
+            if (firstExactlyDateTime != null && !firstExactlyDateTime.isEmpty()) {
+                Date firstDate = dateFormat.parse(firstExactlyDateTime);
+                firstTimeStamp = new Timestamp(firstDate.getTime());
+            }
+
+            if (secondExactlyDateTime != null && !secondExactlyDateTime.isEmpty()) {
+                Date secondDate = dateFormat.parse(secondExactlyDateTime);
+                secondTimeStamp = new Timestamp(secondDate.getTime());
+            }
+
+            return orderService.getOrdersBySearchClient(userParam, firstTimeStamp, secondTimeStamp, statusParam);
+        } catch (ParseException e) {
+            throw new IllegalArgumentException("Invalid date format");
+        }
     }
 
     @PostMapping("/createOrder")
