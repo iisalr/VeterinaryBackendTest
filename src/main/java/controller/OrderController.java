@@ -94,6 +94,10 @@ public class OrderController {
             throw new IllegalArgumentException("Invalid date format");
         }
     }
+    @GetMapping("/productsByorder")
+    public OrderTO getProductsByOrder(@RequestBody(required = true) OrderTO orderTO) {
+        return orderService.getProductsByOrder(orderTO);
+    }
 
     @PostMapping("/createOrder")
     public Integer createOrder(@RequestBody(required = true) OrderTO order) {

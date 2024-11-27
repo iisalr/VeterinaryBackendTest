@@ -4,6 +4,8 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import model.OrderTO;
+import model.ProductTO;
+import model.ShoppingCartProduct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -153,6 +155,55 @@ public class OrderService {
         } catch (DataAccessException e) {
             System.err.println("Error al acceder a la base de datos: " + e.getMessage());
             return List.of();
+        }
+    }
+    
+    public OrderTO getProductsByOrder(OrderTO order) {
+        if (order == null || order.getProductList()== null) {
+            throw new RuntimeException("Error procesando la orden : {}");
+        }
+        ProductService productService = new ProductService(jdbcTemplate);
+        List<ShoppingCartProduct> productList = new ArrayList<>();
+        StringBuilder updatedProductString = new StringBuilder();
+        boolean needsUpdate = false;
+        try {
+            String[] productStringList = order.getProductsOrder().split(",");
+            for (String product : productStringList) {
+                try {
+                    String[] data = product.split("/");
+                    if (data.length != 2) {
+                        System.out.println("Formato inválido para el producto: {} " + product);
+                        needsUpdate = true;
+                        continue;
+                    }
+                    String id = data[0].trim();
+                    String count = data[1].trim();
+
+                    ProductTO productToAdd = productService.getProductById(Integer.parseInt(id));
+
+                    if (productToAdd != null) {
+                        productList.add(new ShoppingCartProduct(productToAdd, Integer.parseInt(count)));
+
+                        if (updatedProductString.length() > 0) {
+                            updatedProductString.append(",");
+                        }
+                        updatedProductString.append(id).append("/").append(count);
+                    } else {
+                        needsUpdate = true;
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Error en formato de número para el producto: {} " + product);
+                    needsUpdate = true;
+                }
+            }
+            if (needsUpdate) {
+                order.setProductsOrder(updatedProductString.toString());
+                order = this.updateOrder(order);
+            }
+            order.setProductList(productList);
+            return order;
+        } catch (Exception e) {
+            throw new RuntimeException("Error procesando el carrito de compras: {}", e);
         }
     }
 

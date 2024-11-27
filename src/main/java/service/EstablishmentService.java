@@ -1,4 +1,3 @@
-
 package service;
 
 import java.util.List;
@@ -14,6 +13,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class EstablishmentService {
+
     private final JdbcTemplate jdbcTemplate;
 
     @Autowired
@@ -21,7 +21,7 @@ public class EstablishmentService {
         this.jdbcTemplate = jdbcTemplate;
 
     }
-    
+
     public EstablishmentTO getEstablishmentById(int idParam) {
         String sql = "SELECT * FROM establishment_table WHERE id_establishment = ?";
 
@@ -56,6 +56,31 @@ public class EstablishmentService {
         } catch (DataAccessException e) {
             System.err.println("Error al acceder a la base de datos: " + e.getMessage());
             return List.of();
+        }
+    }
+
+    //revisar
+    
+    public boolean updateEstablishment(EstablishmentTO establishment) {
+        String sql = "UPDATE establishment_table "
+                + "SET name_establishment = ?, location_establishment = ?, phone_establishment = ?, "
+                + "facebook_establishment = ?, whatsapp_establishment = ?, instagram_establishment = ? "
+                + "WHERE id_establishment = ?";
+
+        try {
+            int rowsAffected = jdbcTemplate.update(sql,
+                    establishment.getNameEstablishment(),
+                    establishment.getLocationEstablishment(),
+                    establishment.getPhoneEstablishment(),
+                    establishment.getFacebookEstablishment(),
+                    establishment.getWhatsappEstablishment(),
+                    establishment.getInstagramEstablishment()
+            );
+
+            return rowsAffected > 0;
+        } catch (DataAccessException e) {
+            System.err.println("Error al actualizar el establecimiento: " + e.getMessage());
+            return false;
         }
     }
 }
