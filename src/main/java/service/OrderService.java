@@ -158,15 +158,17 @@ public class OrderService {
         }
     }
     
-    public OrderTO getProductsByOrder(OrderTO order) {
-        if (order == null || order.getProductList()== null) {
+    public OrderTO getProductsByOrder(Integer idOrder) {
+        if (idOrder == null) {
             throw new RuntimeException("Error procesando la orden : {}");
         }
+        OrderTO order;
         ProductService productService = new ProductService(jdbcTemplate);
         List<ShoppingCartProduct> productList = new ArrayList<>();
         StringBuilder updatedProductString = new StringBuilder();
         boolean needsUpdate = false;
         try {
+            order = this.getOrdersById(idOrder);
             String[] productStringList = order.getProductsOrder().split(",");
             for (String product : productStringList) {
                 try {

@@ -95,8 +95,8 @@ public class OrderController {
         }
     }
     @GetMapping("/productsByorder")
-    public OrderTO getProductsByOrder(@RequestBody(required = true) OrderTO orderTO) {
-        return orderService.getProductsByOrder(orderTO);
+    public OrderTO getProductsByOrder(@RequestParam(required = true) Integer idOrder) {
+        return orderService.getProductsByOrder(idOrder);
     }
 
     @PostMapping("/createOrder")
