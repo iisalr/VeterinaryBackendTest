@@ -34,7 +34,7 @@ CREATE TABLE `establishment_table` (
   `instagram_establishment` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`id_establishment`),
   UNIQUE KEY `idestablishment_table_UNIQUE` (`id_establishment`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -43,6 +43,7 @@ CREATE TABLE `establishment_table` (
 
 LOCK TABLES `establishment_table` WRITE;
 /*!40000 ALTER TABLE `establishment_table` DISABLE KEYS */;
+INSERT INTO `establishment_table` VALUES (1,'Establecimiento 1',NULL,'22223333','https://www.facebook.com','https://web.whatsapp.com','https://www.instagram.com'),(2,'Establecimiento 2',NULL,'33332222','https://www.facebook.com','https://web.whatsapp.com','https://www.instagram.com');
 /*!40000 ALTER TABLE `establishment_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -55,4 +56,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-10 11:27:19
+-- Dump completed on 2024-12-02 22:14:17

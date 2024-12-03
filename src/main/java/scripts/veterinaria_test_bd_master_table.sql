@@ -39,7 +39,7 @@ CREATE TABLE `master_table` (
 
 LOCK TABLES `master_table` WRITE;
 /*!40000 ALTER TABLE `master_table` DISABLE KEYS */;
-INSERT INTO `master_table` VALUES (1, 'ROL_USER', 'Roles de usuario'),(2, 'STATUS_USER', 'Estados de usuario'),(3, 'STATUS_ORDER', 'Estados de ordenes'),(4, 'STATUS_APPOINTMENT', 'Estados de citas'),(5, 'STATUS_PRODUCT', 'Estados de productos'),(6, 'TYPE_PRODUCT', 'Tipos de productos'),(7, 'STOCK_PRODUCT', 'Existencias de productos'),(8, 'TYPE_APPOINTMENT', 'Tipos de citas'),(9, 'TYPE_ANIMAL', 'Tipos de animal');
+INSERT INTO `master_table` VALUES (1,'ROL_USER','Roles de usuario'),(2,'STATUS_USER','Estados de usuario'),(3,'STATUS_ORDER','Estados de ordenes'),(4,'STATUS_APPOINTMENT','Estados de citas'),(5,'STATUS_PRODUCT','Estados de productos'),(6,'TYPE_PRODUCT','Tipos de productos'),(7,'STOCK_PRODUCT','Existencias de productos'),(8,'TYPE_APPOINTMENT','Tipos de citas'),(9,'TYPE_ANIMAL','Tipos de animal'),(10,'STATUS_ESTABLISHMENT','Estado de establecimiento');
 /*!40000 ALTER TABLE `master_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -52,4 +52,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:49
+-- Dump completed on 2024-12-02 22:14:17

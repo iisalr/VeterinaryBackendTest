@@ -43,7 +43,7 @@ CREATE TABLE `product_table` (
   CONSTRAINT `product_table_ibfk_1` FOREIGN KEY (`type_product`) REFERENCES `detail_table` (`code_detail`),
   CONSTRAINT `product_table_ibfk_2` FOREIGN KEY (`status_product`) REFERENCES `detail_table` (`code_detail`),
   CONSTRAINT `product_table_ibfk_3` FOREIGN KEY (`stock_status_product`) REFERENCES `detail_table` (`code_detail`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -52,6 +52,7 @@ CREATE TABLE `product_table` (
 
 LOCK TABLES `product_table` WRITE;
 /*!40000 ALTER TABLE `product_table` DISABLE KEYS */;
+INSERT INTO `product_table` VALUES (1,'Comida de perro','Una comida de perro hecha con los mejores ingredientes, super saludable',15000.00,25,'IN_STOCK_PRODUCT',3,'Beneful','FOOD_PRODUCT','/images/1733197485526_comida.png','ACTIVED_PRODUCT'),(2,'Comida de perro - Cachorro','Comida saludable para que tu cachorro crezca sano y fuerte',20000.00,25,'IN_STOCK_PRODUCT',3,'Beneful','FOOD_PRODUCT','/images/1733197535732_comida2.jpeg','ACTIVED_PRODUCT');
 /*!40000 ALTER TABLE `product_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -64,4 +65,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:48
+-- Dump completed on 2024-12-02 22:14:17

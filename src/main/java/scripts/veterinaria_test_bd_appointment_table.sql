@@ -42,7 +42,7 @@ CREATE TABLE `appointment_table` (
   CONSTRAINT `appointment_table_ibfk_2` FOREIGN KEY (`pet_appointment`) REFERENCES `detail_table` (`code_detail`),
   CONSTRAINT `appointment_table_ibfk_3` FOREIGN KEY (`status_appointment`) REFERENCES `detail_table` (`code_detail`),
   CONSTRAINT `appointment_table_ibfk_4` FOREIGN KEY (`establishment_appointment`) REFERENCES `establishment_table` (`id_establishment`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -51,6 +51,7 @@ CREATE TABLE `appointment_table` (
 
 LOCK TABLES `appointment_table` WRITE;
 /*!40000 ALTER TABLE `appointment_table` DISABLE KEYS */;
+INSERT INTO `appointment_table` VALUES (1,2,'CAT_ANIMAL_APPOINTMENT','2024-11-12 16:00:00','VACCINATION_APPOINTMENT','COMPLETED_APPOINTMENT',NULL,1),(2,2,'DOG_ANIMAL_APPOINTMENT','2024-10-10 16:00:00','MEDICAL_APPOINTMENT','CANCELLED_APPOINTMENT',NULL,2);
 /*!40000 ALTER TABLE `appointment_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -63,4 +64,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-11-10 11:27:20
+-- Dump completed on 2024-12-02 22:14:17
