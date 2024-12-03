@@ -35,7 +35,7 @@ CREATE TABLE `order_table` (
   KEY `order_table_ibfk_2` (`status_order`),
   CONSTRAINT `order_table_ibfk_1` FOREIGN KEY (`user_order`) REFERENCES `user_table` (`id_user`),
   CONSTRAINT `order_table_ibfk_2` FOREIGN KEY (`status_order`) REFERENCES `detail_table` (`code_detail`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -44,6 +44,7 @@ CREATE TABLE `order_table` (
 
 LOCK TABLES `order_table` WRITE;
 /*!40000 ALTER TABLE `order_table` DISABLE KEYS */;
+INSERT INTO `order_table` VALUES (1,2,'1/2,2/3','COMPLETED_ORDER','2024-11-11 16:00:00'),(2,2,'1/1,2/2','CANCELLED_ORDER','2024-12-11 17:30:00'),(3,2,'1/3,2/1','DELIVERED_ORDER','2024-11-12 17:30:00');
 /*!40000 ALTER TABLE `order_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -56,4 +57,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-29  2:17:56
+-- Dump completed on 2024-12-02 22:14:17

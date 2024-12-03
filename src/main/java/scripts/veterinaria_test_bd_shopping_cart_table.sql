@@ -31,7 +31,7 @@ CREATE TABLE `shopping_cart_table` (
   PRIMARY KEY (`id_shopping_cart`),
   KEY `user_shopping_cart` (`user_shopping_cart`),
   CONSTRAINT `shopping_cart_table_ibfk_1` FOREIGN KEY (`user_shopping_cart`) REFERENCES `user_table` (`id_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,6 +40,7 @@ CREATE TABLE `shopping_cart_table` (
 
 LOCK TABLES `shopping_cart_table` WRITE;
 /*!40000 ALTER TABLE `shopping_cart_table` DISABLE KEYS */;
+INSERT INTO `shopping_cart_table` VALUES (1,2,'1/2'),(2,1,'');
 /*!40000 ALTER TABLE `shopping_cart_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -52,4 +53,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-10-22 17:32:48
+-- Dump completed on 2024-12-02 22:14:17
