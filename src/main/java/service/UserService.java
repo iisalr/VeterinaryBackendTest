@@ -198,9 +198,11 @@ public class UserService {
         if (user == null || user.getIdUser() <= 0) {
             throw new IllegalArgumentException("Usuario inválido o ID faltante");
         }
+        if(!user.getPasswordUser().startsWith("$")){
+            String encodedPassword = passwordEncoder.encode(user.getPasswordUser());
+            user.setPasswordUser(encodedPassword);
+        }
         
-        String encodedPassword = passwordEncoder.encode(user.getPasswordUser());
-        user.setPasswordUser(encodedPassword);
 
         String sql = "UPDATE user_table SET name_user = ?, email_user = ?, id_document_user = ?, "
                 + "phone_user = ?, type_user = ?, image_user = ?, password_user = ?, status_user = ? "
