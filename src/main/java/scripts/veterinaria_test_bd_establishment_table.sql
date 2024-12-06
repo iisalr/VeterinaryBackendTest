@@ -32,8 +32,11 @@ CREATE TABLE `establishment_table` (
   `facebook_establishment` varchar(45) DEFAULT NULL,
   `whatsapp_establishment` varchar(45) DEFAULT NULL,
   `instagram_establishment` varchar(45) DEFAULT NULL,
+  `status_establishment` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`id_establishment`),
-  UNIQUE KEY `idestablishment_table_UNIQUE` (`id_establishment`)
+  UNIQUE KEY `idestablishment_table_UNIQUE` (`id_establishment`),
+  KEY `establishmentt_table_ibfk_1_idx` (`status_establishment`),
+  CONSTRAINT `establishmentt_table_ibfk_1` FOREIGN KEY (`status_establishment`) REFERENCES `detail_table` (`code_detail`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -43,7 +46,7 @@ CREATE TABLE `establishment_table` (
 
 LOCK TABLES `establishment_table` WRITE;
 /*!40000 ALTER TABLE `establishment_table` DISABLE KEYS */;
-INSERT INTO `establishment_table` VALUES (1,'Establecimiento 1',NULL,'22223333','https://www.facebook.com','https://web.whatsapp.com','https://www.instagram.com'),(2,'Establecimiento 2',NULL,'33332222','https://www.facebook.com','https://web.whatsapp.com','https://www.instagram.com');
+INSERT INTO `establishment_table` VALUES (1,'Establecimiento 1',NULL,'22223333','https://www.facebook.com','https://web.whatsapp.com','https://www.instagram.com','ACTIVED_ESTABLISHMENT'),(2,'Establecimiento 2',NULL,'33332222','https://www.facebook.com','https://web.whatsapp.com','https://www.instagram.com','ACTIVED_ESTABLISHMENT');
 /*!40000 ALTER TABLE `establishment_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -56,4 +59,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-12-02 22:14:17
+-- Dump completed on 2024-12-05 23:26:11
