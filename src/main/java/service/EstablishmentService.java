@@ -23,6 +23,7 @@ public class EstablishmentService {
     }
 
     public EstablishmentTO getEstablishmentById(int idParam) {
+        DetailService detailService = new DetailService(jdbcTemplate);
         String sql = "SELECT * FROM establishment_table WHERE id_establishment = ?";
 
         try {
@@ -33,7 +34,8 @@ public class EstablishmentService {
                     rs.getString("phone_establishment"),
                     rs.getString("facebook_establishment"),
                     rs.getString("whatsapp_establishment"),
-                    rs.getString("instagram_establishment")
+                    rs.getString("instagram_establishment"),
+                    detailService.getDetailByCode(rs.getString("status_establishment"))
             ));
         } catch (DataAccessException e) {
             System.err.println("Error al acceder a la base de datos: " + e.getMessage());
@@ -42,6 +44,7 @@ public class EstablishmentService {
     }
 
     public List<EstablishmentTO> getAllEstablishment() {
+        DetailService detailService = new DetailService(jdbcTemplate);
         String sql = "SELECT * FROM establishment_table";
         try {
             return jdbcTemplate.query(sql, (rs, rowNum) -> new EstablishmentTO(
@@ -51,7 +54,8 @@ public class EstablishmentService {
                     rs.getString("phone_establishment"),
                     rs.getString("facebook_establishment"),
                     rs.getString("whatsapp_establishment"),
-                    rs.getString("instagram_establishment")
+                    rs.getString("instagram_establishment"),
+                    detailService.getDetailByCode(rs.getString("status_establishment"))
             ));
         } catch (DataAccessException e) {
             System.err.println("Error al acceder a la base de datos: " + e.getMessage());
@@ -64,7 +68,7 @@ public class EstablishmentService {
     public boolean updateEstablishment(EstablishmentTO establishment) {
         String sql = "UPDATE establishment_table "
                 + "SET name_establishment = ?, location_establishment = ?, phone_establishment = ?, "
-                + "facebook_establishment = ?, whatsapp_establishment = ?, instagram_establishment = ? "
+                + "facebook_establishment = ?, whatsapp_establishment = ?, instagram_establishment = ?, status_establishment = ? "
                 + "WHERE id_establishment = ?";
 
         try {
@@ -74,7 +78,8 @@ public class EstablishmentService {
                     establishment.getPhoneEstablishment(),
                     establishment.getFacebookEstablishment(),
                     establishment.getWhatsappEstablishment(),
-                    establishment.getInstagramEstablishment()
+                    establishment.getInstagramEstablishment(),
+                    establishment.getStatusEstablishment().getCodeDetail()
             );
 
             return rowsAffected > 0;
