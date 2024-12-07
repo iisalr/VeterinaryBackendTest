@@ -93,4 +93,9 @@ public class AppointmentController {
             throw new IllegalArgumentException("Invalid date format");
         }
     }
+    
+    @GetMapping("/appointmentsByUser")
+    public List<AppointmentTO> getAppointmentsByUser(@RequestParam("userIdParam") Integer userId) {
+        return appointmentService.getAppointmentsByUser(userId);
+    }
 }
