@@ -200,4 +200,31 @@ public class AppointmentService {
             return List.of();
         }
     }
+    
+    public List<AppointmentTO> getAppointmentsByUser(Integer userId) {
+    DetailService detailService = new DetailService(jdbcTemplate);
+    UserService userService = new UserService(jdbcTemplate, null);
+    EstablishmentService establishmentService = new EstablishmentService(jdbcTemplate);
+    
+    String sql = "SELECT * FROM appointment_table WHERE user_appointment = ?";
+    
+    try {
+        return jdbcTemplate.query(sql, 
+            new Object[]{userId},
+            (rs, rowNum) -> new AppointmentTO(
+                rs.getInt("id_appointment"),
+                userService.getUserById(rs.getInt("user_appointment")),
+                detailService.getDetailByCode(rs.getString("pet_appointment")),
+                rs.getTimestamp("date_appointment"),
+                detailService.getDetailByCode(rs.getString("type_appointment")),
+                detailService.getDetailByCode(rs.getString("status_appointment")),
+                rs.getString("vaccine_information_appointment"),
+                establishmentService.getEstablishmentById(rs.getInt("establishment_appointment"))
+            )
+        );
+    } catch (DataAccessException e) {
+        System.err.println("Error al obtener las citas del usuario: " + e.getMessage());
+        return List.of();
+    }
+}
 }

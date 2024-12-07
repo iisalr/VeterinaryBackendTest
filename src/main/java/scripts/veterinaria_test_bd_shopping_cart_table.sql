@@ -40,7 +40,7 @@ CREATE TABLE `shopping_cart_table` (
 
 LOCK TABLES `shopping_cart_table` WRITE;
 /*!40000 ALTER TABLE `shopping_cart_table` DISABLE KEYS */;
-INSERT INTO `shopping_cart_table` VALUES (1,2,'1/2'),(2,1,'');
+INSERT INTO `shopping_cart_table` VALUES (1,2,'1/3, 2/1'),(2,1,'');
 /*!40000 ALTER TABLE `shopping_cart_table` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -53,4 +53,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-12-02 22:14:17
+-- Dump completed on 2024-12-06 22:35:11
