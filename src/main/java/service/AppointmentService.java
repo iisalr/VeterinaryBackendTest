@@ -122,6 +122,61 @@ public class AppointmentService {
             return List.of();
         }
     }
+    
+    public List<AppointmentTO> getClientAppointments(Timestamp firstExactlyDateTime, Timestamp secondExactlyDateTime, String appointmentTypeParam, Integer establishmentIdParam, Integer userId) {
+        DetailService detailService = new DetailService(jdbcTemplate);
+        UserService userService = new UserService(jdbcTemplate, null);
+        EstablishmentService establishmentService = new EstablishmentService(jdbcTemplate);
+
+        StringBuilder sql = new StringBuilder("SELECT * FROM appointment_table");
+        List<Object> params = new ArrayList<>();
+        boolean hasWhereClause = false;
+        sql.append(" WHERE user_appointment = ?");
+        params.add(userId);
+        hasWhereClause = true;
+
+        if (firstExactlyDateTime != null) {
+
+            if (secondExactlyDateTime != null) {
+                sql.append(" date_appointment BETWEEN ? AND ?");
+                params.add(firstExactlyDateTime);
+                params.add(secondExactlyDateTime);
+            } else {
+                sql.append(" DATE(date_appointment) = DATE(?)");
+                params.add(firstExactlyDateTime);
+            }
+        }
+
+        if (appointmentTypeParam != null && !appointmentTypeParam.equals("EMPTY")) {
+            sql.append(hasWhereClause ? " AND" : " WHERE");
+            sql.append(" type_appointment = ?");
+            params.add(appointmentTypeParam);
+            hasWhereClause = true;
+        }
+
+        if (establishmentIdParam != null) {
+            sql.append(hasWhereClause ? " AND" : " WHERE");
+            sql.append(" establishment_appointment = ?");
+            params.add(establishmentIdParam);
+        }
+
+        try {
+            return jdbcTemplate.query(sql.toString(), params.isEmpty() ? null : params.toArray(),
+                    (rs, rowNum) -> new AppointmentTO(
+                            rs.getInt("id_appointment"),
+                            userService.getUserById(rs.getInt("user_appointment")),
+                            detailService.getDetailByCode(rs.getString("pet_appointment")),
+                            rs.getTimestamp("date_appointment"),
+                            detailService.getDetailByCode(rs.getString("type_appointment")),
+                            detailService.getDetailByCode(rs.getString("status_appointment")),
+                            rs.getString("vaccine_information_appointment"),
+                            establishmentService.getEstablishmentById(rs.getInt("establishment_appointment"))
+                    ));
+        } catch (DataAccessException e) {
+            System.err.println("Error al acceder a la base de datos: " + e.getMessage());
+            return List.of();
+        }
+    }
 
     public AppointmentTO createAppointment(AppointmentTO appointment) {
         UserService userService = new UserService(jdbcTemplate, null);
