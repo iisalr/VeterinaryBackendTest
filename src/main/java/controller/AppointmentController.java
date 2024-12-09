@@ -68,6 +68,34 @@ public class AppointmentController {
             throw new IllegalArgumentException("Invalid date format");
         }
     }
+    
+    @GetMapping("/clientAppointments")
+    public List<AppointmentTO> getClientAppointments(
+            @RequestParam(required = false) String firstExactlyDateTime,
+            @RequestParam(required = false) String secondExactlyDateTime,
+            @RequestParam(required = false, defaultValue = "EMPTY") String appointmentTypeParam,
+            @RequestParam(required = false) Integer establishmentIdParam,
+            @RequestParam(required = true) Integer idUser) {
+        try {
+            Timestamp firstTimeStamp = null;
+            Timestamp secondTimeStamp = null;
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+
+            if (firstExactlyDateTime != null && !firstExactlyDateTime.isEmpty()) {
+                Date firstDate = dateFormat.parse(firstExactlyDateTime);
+                firstTimeStamp = new Timestamp(firstDate.getTime());
+            }
+
+            if (secondExactlyDateTime != null && !secondExactlyDateTime.isEmpty()) {
+                Date secondDate = dateFormat.parse(secondExactlyDateTime);
+                secondTimeStamp = new Timestamp(secondDate.getTime());
+            }
+
+            return appointmentService.getClientAppointments(firstTimeStamp, secondTimeStamp, appointmentTypeParam, establishmentIdParam, idUser);
+        } catch (ParseException e) {
+            throw new IllegalArgumentException("Invalid date format");
+        }
+    }
 
     @PostMapping("/createAppointment")
     public AppointmentTO createAppointment(@RequestBody AppointmentTO appointment) {
