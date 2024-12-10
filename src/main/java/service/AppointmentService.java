@@ -69,7 +69,7 @@ public class AppointmentService {
         }
     }
 
-    public List<AppointmentTO> getAdminAppointments(Timestamp firstExactlyDateTime, Timestamp secondExactlyDateTime, String appointmentTypeParam, Integer establishmentIdParam) {
+    public List<AppointmentTO> getAdminAppointments(Timestamp firstExactlyDateTime, Timestamp secondExactlyDateTime, String appointmentTypeParam, String appointmentStatusParam, Integer establishmentIdParam) {
         DetailService detailService = new DetailService(jdbcTemplate);
         UserService userService = new UserService(jdbcTemplate, null);
         EstablishmentService establishmentService = new EstablishmentService(jdbcTemplate);
@@ -95,6 +95,13 @@ public class AppointmentService {
         if (appointmentTypeParam != null && !appointmentTypeParam.equals("EMPTY")) {
             sql.append(hasWhereClause ? " AND" : " WHERE");
             sql.append(" type_appointment = ?");
+            params.add(appointmentTypeParam);
+            hasWhereClause = true;
+        }
+        
+        if (appointmentStatusParam != null && !appointmentStatusParam.equals("EMPTY")) {
+            sql.append(hasWhereClause ? " AND" : " WHERE");
+            sql.append(" status_appointment = ?");
             params.add(appointmentTypeParam);
             hasWhereClause = true;
         }
