@@ -47,6 +47,7 @@ public class AppointmentController {
             @RequestParam(required = false) String firstExactlyDateTime,
             @RequestParam(required = false) String secondExactlyDateTime,
             @RequestParam(required = false, defaultValue = "EMPTY") String appointmentTypeParam,
+            @RequestParam(required = false, defaultValue = "EMPTY") String appointmentStatusParam,
             @RequestParam(required = false) Integer establishmentIdParam) {
         try {
             Timestamp firstTimeStamp = null;
@@ -63,7 +64,7 @@ public class AppointmentController {
                 secondTimeStamp = new Timestamp(secondDate.getTime());
             }
 
-            return appointmentService.getAdminAppointments(firstTimeStamp, secondTimeStamp, appointmentTypeParam, establishmentIdParam);
+            return appointmentService.getAdminAppointments(firstTimeStamp, secondTimeStamp, appointmentTypeParam, appointmentStatusParam, establishmentIdParam);
         } catch (ParseException e) {
             throw new IllegalArgumentException("Invalid date format");
         }
