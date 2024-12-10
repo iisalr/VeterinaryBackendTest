@@ -102,7 +102,7 @@ public class AppointmentService {
         if (appointmentStatusParam != null && !appointmentStatusParam.equals("EMPTY")) {
             sql.append(hasWhereClause ? " AND" : " WHERE");
             sql.append(" status_appointment = ?");
-            params.add(appointmentTypeParam);
+            params.add(appointmentStatusParam);
             hasWhereClause = true;
         }
 
