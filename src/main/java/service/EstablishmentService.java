@@ -161,7 +161,7 @@ public class EstablishmentService {
                     establishment.getFacebookEstablishment(),
                     establishment.getWhatsappEstablishment(),
                     establishment.getInstagramEstablishment(),
-                    establishment.getStatusEstablishment() // This will now always have a value
+                    establishment.getStatusEstablishment().getCodeDetail()
             );
 
             return rowsAffected > 0;
