@@ -145,11 +145,11 @@ public class AppointmentService {
         if (firstExactlyDateTime != null) {
 
             if (secondExactlyDateTime != null) {
-                sql.append(" date_appointment BETWEEN ? AND ?");
+                sql.append(" AND date_appointment BETWEEN ? AND ?");
                 params.add(firstExactlyDateTime);
                 params.add(secondExactlyDateTime);
             } else {
-                sql.append(" DATE(date_appointment) = DATE(?)");
+                sql.append(" AND DATE(date_appointment) = DATE(?)");
                 params.add(firstExactlyDateTime);
             }
         }

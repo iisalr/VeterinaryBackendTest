@@ -77,7 +77,7 @@ public class OrderController {
         try {
             Timestamp firstTimeStamp = null;
             Timestamp secondTimeStamp = null;
-            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd ");
 
             if (firstExactlyDateTime != null && !firstExactlyDateTime.isEmpty()) {
                 Date firstDate = dateFormat.parse(firstExactlyDateTime);
