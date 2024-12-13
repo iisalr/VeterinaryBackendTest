@@ -227,7 +227,7 @@ public class AppointmentService {
             throw new IllegalArgumentException("Cita invÃ¡lida o ID faltante");
         }
 
-        String sql = "UPDATE appointment_table SET user_appointment = ?, pet_appointment = ?, date_appointment = ?, type_appointment = ?, status_appointment = ?, vaccine_information_appointment = ? WHERE id_appointment = ?";
+        String sql = "UPDATE appointment_table SET user_appointment = ?, pet_appointment = ?, date_appointment = ?, type_appointment = ?, status_appointment = ?, vaccine_information_appointment = ?, establishment_appointment = ? WHERE id_appointment = ?";
         try {
             int rowsAffected = jdbcTemplate.update(sql,
                     appointment.getUserAppointment().getIdUser(),
@@ -236,6 +236,7 @@ public class AppointmentService {
                     appointment.getTypeAppointment().getCodeDetail(),
                     appointment.getStatusAppointment().getCodeDetail(),
                     appointment.getVaccineInformationAppointment(),
+                    appointment.getEstablishmentAppointment().getIdEstablishment(),
                     appointment.getIdAppointment()
             );
             return rowsAffected > 0 ? this.getAppointmentById(appointment.getIdAppointment()) : null;
