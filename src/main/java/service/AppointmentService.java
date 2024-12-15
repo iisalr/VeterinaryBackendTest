@@ -83,11 +83,11 @@ public class AppointmentService {
             hasWhereClause = true;
 
             if (secondExactlyDateTime != null) {
-                sql.append(" date_appointment BETWEEN ? AND ?");
+                sql.append(" DATE(date_appointment) >= ? AND DATE(date_appointment) <= ?");
                 params.add(firstExactlyDateTime);
                 params.add(secondExactlyDateTime);
             } else {
-                sql.append(" DATE(date_appointment) = DATE(?)");
+                sql.append(" DATE(date_appointment) = ?");
                 params.add(firstExactlyDateTime);
             }
         }
