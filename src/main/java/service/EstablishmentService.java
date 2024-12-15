@@ -132,7 +132,8 @@ public class EstablishmentService {
                     establishment.getFacebookEstablishment(),
                     establishment.getWhatsappEstablishment(),
                     establishment.getInstagramEstablishment(),
-                    establishment.getStatusEstablishment().getCodeDetail()
+                    establishment.getStatusEstablishment().getCodeDetail(),
+                    establishment.getIdEstablishment()
             );
 
             return rowsAffected > 0;
